@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فجوة · سجّل بدورات يناير</title>
+<meta name="description" content="فجوة · مدرسة السوق | Marketing Gap — دورة التسويق المتكاملة ودورة AI Marketing. 5 أيام، 20 ساعة، مشروع تخرّج تطبيقي. سجّل الآن.">
+<meta property="og:title" content="فجوة · مدرسة السوق | Marketing Gap">
+<meta property="og:description" content="دورتين تطبيقيتين: التسويق المتكاملة و AI Marketing. 5 أيام، مشروع حقيقي. سجّل الآن.">
+<meta name="theme-color" content="#00078D">
+<link rel="icon" type="image/png" href="assets/logo-blue.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   فجوة · Marketing Gap — registration page
+   Palette from the brand guide: off-white grounds, warm grays,
+   electric blue #00078D as the signature, black for type.
+   ================================================================ */
+:root{
+  --bg:#F9F8F5; --bg-2:#F2F0EB; --soft:#ECEAE6; --neutral:#E6E2DC; --warm:#DDD7CF;
+  --ink:#000; --ink-2:rgba(0,0,0,.62); --ink-3:rgba(0,0,0,.42);
+  --blue:#00078D; --blue-lift:#1D27B8; --blue-weak:rgba(0,7,141,.07);
+  --night:#05060D;
+  --on-dark:#F9F8F5; --on-dark-2:rgba(249,248,245,.7); --on-dark-line:rgba(249,248,245,.18);
+  --radius:14px; --radius-lg:22px;
+  --shell:1160px; --gut:16px;
+  --ease:cubic-bezier(.16,.84,.24,1);
+  --dur:.45s;
+  color-scheme:light;
+}
+@media (min-width:720px){:root{--gut:32px}}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]:not(.slide){display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Readex Pro",system-ui,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.75;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.dark :focus-visible,.hero :focus-visible{outline-color:#fff}
+.shell{max-width:var(--shell);margin-inline:auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:var(--blue);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+[lang="en"] body{line-height:1.6}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;border:1.5px solid transparent;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background .2s,color .2s,border-color .2s;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.btn--blue{background:var(--blue);color:#fff}
+.btn--blue:hover{background:var(--blue-lift)}
+.btn--light{background:var(--bg);color:var(--ink)}
+.btn--light:hover{background:#fff}
+.btn--ghost{border-color:currentColor;background:transparent}
+.btn--ghost:hover{background:rgba(127,127,127,.12)}
+.btn .arw{transition:transform .25s var(--ease)}
+.btn:hover .arw{transform:translateX(-4px)}
+[dir="ltr"] .btn .arw{transform:scaleX(-1)}
+[dir="ltr"] .btn:hover .arw{transform:scaleX(-1) translateX(-4px)}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset-inline:0;top:0;z-index:50;padding-top:env(safe-area-inset-top);transition:background .3s,box-shadow .3s,color .3s;color:var(--on-dark)}
+.top.scrolled{background:rgba(249,248,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--neutral);color:var(--ink)}
+.top__row{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;flex-shrink:0}
+.brand img{height:34px;width:auto}
+.brand .lg-blue{display:none}
+.top.scrolled .lg-white{display:none}
+.top.scrolled .lg-blue{display:block}
+.nav{display:none;gap:4px;margin-inline-start:auto}
+.nav a{padding:8px 14px;border-radius:999px;text-decoration:none;font-size:14px;opacity:.85}
+.nav a:hover{opacity:1;background:rgba(127,127,127,.14)}
+.top__actions{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+@media (min-width:900px){.nav{display:flex}.top__actions{margin-inline-start:12px}}
+.lang{min-height:40px;min-width:40px;padding:6px 12px;border-radius:999px;border:1.5px solid currentColor;background:transparent;cursor:pointer;font-weight:600;font-size:13px;letter-spacing:.02em}
+.lang:hover{background:rgba(127,127,127,.14)}
+.top .btn{min-height:40px;padding:8px 16px;font-size:14px}
+.top:not(.scrolled) .btn--blue{background:var(--bg);color:var(--blue)}
+
+/* ---------- hero (reference rhythm: switcher + theme shift) ---------- */
+.hero{position:relative;min-height:100svh;color:var(--on-dark);background:var(--blue);transition:background .7s var(--ease);overflow:hidden;display:flex;flex-direction:column}
+.hero[data-theme="ai"]{background:var(--night)}
+.hero::before{content:"";position:absolute;inset:auto -20% -30% auto;width:120vw;max-width:900px;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent 70%);pointer-events:none}
+.hero__slash{position:absolute;inset-inline-end:-8%;top:8%;width:62%;max-width:560px;height:84%;pointer-events:none;opacity:.14}
+.hero__slash span{position:absolute;inset:0;background:#fff;clip-path:polygon(40% 0,100% 0,60% 100%,0 100%);transition:transform .9s var(--ease)}
+.hero__slash span:nth-child(2){opacity:.55;transform:translateX(-26%)}
+.hero[data-theme="ai"] .hero__slash span:first-child{transform:translateX(8%)}
+.hero__inner{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-top:calc(88px + env(safe-area-inset-top));padding-bottom:28px;align-content:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--on-dark-2)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.hero h1{margin:6px 0 10px;font-size:clamp(2.1rem,1.2rem + 4.6vw,4.4rem);line-height:1.18;font-weight:700;letter-spacing:-.01em}
+[lang="en"] .hero h1{letter-spacing:-.02em;line-height:1.08}
+.hero h1 em{font-style:normal;color:var(--on-dark-2)}
+.hero__lead{max-width:34ch;color:var(--on-dark-2);font-size:clamp(1rem,.95rem + .35vw,1.15rem);margin:0 0 22px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:10px}
+
+/* switcher card */
+.switch{position:relative;border:1px solid var(--on-dark-line);border-radius:var(--radius-lg);padding:20px;background:rgba(255,255,255,.05)}
+.switch__head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+@media (max-width:400px){.switch .switch__arrows{display:none}.switch .switch__tabs{flex:1}.switch .switch__tab{flex:1}}
+.switch__tabs{display:flex;gap:6px;padding:4px;border-radius:999px;background:rgba(0,0,0,.22)}
+.switch__tab{white-space:nowrap;border:0;background:transparent;color:var(--on-dark-2);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;min-height:38px;transition:background .3s,color .3s}
+.switch__tab[aria-selected="true"]{background:var(--bg);color:var(--ink)}
+.switch__arrows{display:flex;gap:6px}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--on-dark-line);background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.icon-btn:hover{background:rgba(255,255,255,.12)}
+.icon-btn svg{width:16px;height:16px}
+[dir="ltr"] .icon-btn svg{transform:scaleX(-1)}
+.slides{position:relative;display:grid}
+.slide{grid-area:1/1;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.slide[hidden]{display:block;opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden}
+.slide__big{display:flex;align-items:flex-end;gap:14px;margin-bottom:6px}
+.slide__num{font-size:clamp(4.5rem,3rem + 7vw,7.5rem);line-height:.85;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.slide__numlbl{font-size:14px;color:var(--on-dark-2);padding-bottom:10px;line-height:1.4}
+.slide h2{margin:6px 0 2px;font-size:1.45rem;line-height:1.35;font-weight:700}
+.slide__sub{margin:0 0 14px;color:var(--on-dark-2);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chip{border:1px solid var(--on-dark-line);border-radius:999px;padding:6px 12px;font-size:13px;line-height:1.4}
+.slide__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--on-dark-line)}
+.price{display:flex;align-items:baseline;gap:6px}
+.price b{font-size:2rem;font-weight:700;line-height:1}
+.price span{font-size:13px;color:var(--on-dark-2)}
+.hero__scroll{position:relative;display:flex;justify-content:center;padding-bottom:calc(18px + env(safe-area-inset-bottom));font-size:12px;color:var(--on-dark-2);text-decoration:none}
+.hero__scroll i{display:block;width:1px;height:28px;background:currentColor;margin:6px auto 0;animation:drop 1.8s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (min-width:960px){
+  .hero__inner{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+  .switch{padding:26px}
+}
+
+/* ---------- section scaffolding ---------- */
+section{scroll-margin-top:72px}
+.sec{padding-block:72px}
+@media (min-width:960px){.sec{padding-block:104px}}
+.sec__head{max-width:640px;margin-bottom:36px}
+.kicker{display:inline-block;font-size:13px;font-weight:600;color:var(--blue);margin-bottom:8px}
+.sec h2{margin:0 0 10px;font-size:clamp(1.7rem,1.2rem + 2.2vw,2.6rem);line-height:1.3;font-weight:700}
+.sec__head p{margin:0;color:var(--ink-2)}
+
+/* facts strip */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--neutral);border:1px solid var(--neutral);border-radius:var(--radius-lg);overflow:hidden}
+.fact{background:var(--bg);padding:20px 18px}
+.fact b{display:block;font-size:clamp(1.8rem,1.4rem + 1.6vw,2.6rem);line-height:1.1;color:var(--blue);font-weight:700;font-variant-numeric:tabular-nums}
+.fact span{font-size:14px;color:var(--ink-2)}
+@media (min-width:720px){.facts{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- course cards ---------- */
+.courses{display:grid;gap:20px}
+@media (min-width:960px){.courses{grid-template-columns:1fr 1fr;align-items:start}}
+.card{position:relative;background:#fff;border:1px solid var(--neutral);border-radius:var(--radius-lg);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+@media (hover:hover){.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(0,7,141,.28)}}
+.card__top{padding:22px 22px 20px;color:var(--on-dark);background:var(--blue);position:relative;overflow:hidden}
+.card--ai .card__top{background:var(--night)}
+.card__top::after{content:"";position:absolute;inset-inline-end:-40px;top:-30px;width:180px;height:220px;background:rgba(255,255,255,.08);clip-path:polygon(40% 0,100% 0,60% 100%,0 100%)}
+.tag{display:inline-block;font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);margin-bottom:12px}
+.card h3{margin:0;font-size:1.55rem;line-height:1.3;font-weight:700}
+.card__en{margin:2px 0 10px;font-size:14px;color:var(--on-dark-2)}
+.card__hook{margin:0;font-size:15px;color:var(--on-dark)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--neutral)}
+.meta div{padding:14px 12px;text-align:center;border-inline-start:1px solid var(--neutral)}
+.meta div:first-child{border-inline-start:0}
+.meta dt{font-size:12px;color:var(--ink-3);margin-bottom:2px}
+.meta dd{margin:0;font-weight:600;font-size:14px;line-height:1.4}
+.meta dd.big{color:var(--blue);font-size:1.15rem}
+.card__body{padding:20px 22px 22px}
+.card__body h4{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--ink-3)}
+.outs{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.outs li{position:relative;padding-inline-start:28px;font-size:15px;line-height:1.6}
+.outs li::before{content:"";position:absolute;inset-inline-start:0;top:.3em;width:18px;height:18px;border-radius:50%;background:var(--blue-weak) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2300078D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.note{display:flex;gap:10px;padding:12px 14px;border-radius:var(--radius);background:var(--bg-2);font-size:14px;line-height:1.6;color:var(--ink-2);margin-bottom:12px}
+.note b{color:var(--ink)}
+.note svg{flex-shrink:0;width:18px;height:18px;margin-top:2px;color:var(--blue)}
+
+/* accordion */
+.acc{border:1px solid var(--neutral);border-radius:var(--radius);margin-bottom:16px;overflow:hidden}
+.acc__btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;min-height:52px;background:var(--bg);border:0;cursor:pointer;font-weight:600;font-size:15px;text-align:start}
+.acc__btn:hover{background:var(--bg-2)}
+.acc__ico{width:28px;height:28px;border-radius:50%;background:var(--blue-weak);display:grid;place-items:center;flex-shrink:0;transition:transform .35s var(--ease)}
+.acc__ico svg{width:12px;height:12px;color:var(--blue)}
+.acc__btn[aria-expanded="true"] .acc__ico{transform:rotate(45deg)}
+.acc__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.acc__panel.open{grid-template-rows:1fr}
+.acc__panel > div{overflow:hidden}
+.days{list-style:none;margin:0;padding:4px 16px 16px;counter-reset:d}
+.day{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:12px 0;border-top:1px dashed var(--warm)}
+.day:first-child{border-top:0}
+.day__n{width:36px;height:36px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.card--ai .day__n{background:var(--night)}
+.day h5{margin:0;font-size:15px;font-weight:600;line-height:1.5}
+.day p{margin:2px 0 0;font-size:14px;color:var(--ink-2);line-height:1.6}
+.extra{margin:0;padding:0 16px 16px;font-size:13.5px;color:var(--ink-2);line-height:1.7}
+.extra b{color:var(--ink)}
+.card__cta{display:flex;flex-wrap:wrap;gap:10px}
+.card__cta .btn{flex:1 1 auto}
+
+/* ---------- register ---------- */
+.reg{background:var(--bg-2)}
+.reg__grid{display:grid;gap:24px}
+@media (min-width:960px){.reg__grid{grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}}
+.steps{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.steps i{font-style:normal;flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-size:13px;font-weight:700}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pick span{font-size:13px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--neutral)}
+.pick span.on{border-color:var(--blue);color:var(--blue);background:var(--blue-weak)}
+.formbox{background:#fff;border:1px solid var(--neutral);border-radius:var(--radius-lg);overflow:hidden}
+.formbox__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--neutral);background:var(--bg)}
+.formbox__bar img{height:26px;width:auto}
+.formbox__bar small{color:var(--ink-3);font-size:12px}
+.formbox iframe{display:block;width:100%;height:1420px;border:0;background:#fff}
+@media (min-width:960px){.formbox iframe{height:1300px}}
+.formbox__empty{padding:36px 22px;text-align:center}
+.formbox__empty p{margin:0 auto 18px;max-width:38ch;color:var(--ink-2)}
+.formbox__direct{padding:14px 16px;border-top:1px solid var(--neutral);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink-2)}
+
+/* ---------- trainers ---------- */
+.trainers{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:640px){.trainers{grid-template-columns:1fr 1fr}}
+.trainer{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--neutral);border-radius:var(--radius);background:#fff}
+.trainer__av{width:56px;height:56px;border-radius:50%;flex-shrink:0;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+.trainer:nth-child(2) .trainer__av{background:var(--night)}
+.trainer h3{margin:0;font-size:1.05rem;font-weight:600}
+.trainer p{margin:2px 0 0;font-size:14px;color:var(--ink-2);line-height:1.6}
+
+/* ---------- final band + footer ---------- */
+.band{background:var(--blue);color:var(--on-dark);border-radius:var(--radius-lg);padding:32px 22px;display:grid;gap:18px;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;inset-inline-end:-60px;top:-40px;width:260px;height:300px;background:rgba(255,255,255,.08);clip-path:polygon(40% 0,100% 0,60% 100%,0 100%)}
+.band h2{margin:0;font-size:clamp(1.5rem,1.1rem + 1.8vw,2.2rem);line-height:1.35}
+.band p{margin:0;color:var(--on-dark-2)}
+@media (min-width:860px){.band{grid-template-columns:1fr auto;align-items:center;padding:44px 48px}}
+footer{padding:36px 0 calc(28px + env(safe-area-inset-bottom));font-size:13px;color:var(--ink-3)}
+.foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border-top:1px solid var(--neutral);padding-top:22px}
+.foot img{height:30px;width:auto}
+
+/* sticky mobile CTA */
+.dock{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(5,6,13,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(140%);transition:transform .4s var(--ease)}
+.dock.show{transform:none}
+.dock .btn{flex:1;min-height:44px}
+.dock .btn--ghost{color:#fff;flex:0 0 auto}
+@media (min-width:900px){.dock{display:none}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+  .hero__scroll i{animation:none}
+}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#courses" data-i18n="skip">انتقل للدورات</a>
+
+<header class="top" id="top">
+  <div class="shell top__row">
+    <a class="brand" href="#hero" aria-label="فجوة · Marketing Gap">
+      <img class="lg-white" src="assets/logo-white.png" alt="فجوة · Marketing Gap" width="320" height="164">
+      <img class="lg-blue" src="assets/logo-blue.png" alt="" width="320" height="164">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#courses" data-i18n="nav.courses">الدورات</a>
+      <a href="#register" data-i18n="nav.register">التسجيل</a>
+      <a href="#trainers" data-i18n="nav.trainers">المدرّبون</a>
+    </nav>
+    <div class="top__actions">
+      <button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button>
+      <a class="btn btn--blue" href="#register" data-i18n="cta.register">سجّل الآن</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero" data-theme="mb" aria-labelledby="heroTitle">
+  <div class="hero__slash" aria-hidden="true"><span></span><span></span></div>
+  <div class="shell hero__inner">
+    <div>
+      <span class="eyebrow" data-i18n="hero.eyebrow">فجوة · مدرسة السوق | Marketing Gap</span>
+      <h1 id="heroTitle"><span data-i18n="hero.t1">دورتين تطبيقيتين.</span><br><em data-i18n="hero.t2">مشروع حقيقي بإيدك.</em></h1>
+      <p class="hero__lead" data-i18n="hero.lead">5 أيام لكل دورة، 20 ساعة تدريبية، ومشروع تخرّج بتعرضه قدّام لجنة. سجّل بدورة وحدة أو بالثنتين.</p>
+      <div class="hero__cta">
+        <a class="btn btn--light" href="#register"><span data-i18n="cta.register">سجّل الآن</span><svg class="arw" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--ghost" href="#courses" data-i18n="cta.details">تفاصيل الدورتين</a>
+      </div>
+    </div>
+
+    <div class="switch" id="switch" aria-roledescription="carousel" aria-label="الدورات" data-i18n-aria="switch.label">
+      <div class="switch__head">
+        <div class="switch__tabs" role="tablist" aria-label="اختر الدورة" data-i18n-aria="switch.choose">
+          <button class="switch__tab" role="tab" id="tab-mb" aria-controls="slide-mb" aria-selected="true" data-i18n="mb.short">التسويق المتكاملة</button>
+          <button class="switch__tab" role="tab" id="tab-ai" aria-controls="slide-ai" aria-selected="false" tabindex="-1">AI Marketing</button>
+        </div>
+        <div class="switch__arrows">
+          <button class="icon-btn" type="button" data-dir="-1" aria-label="السابق" data-i18n-aria="prev"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="icon-btn" type="button" data-dir="1" aria-label="التالي" data-i18n-aria="next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="slides">
+        <article class="slide" id="slide-mb" role="tabpanel" aria-labelledby="tab-mb">
+          <div class="slide__big"><span class="slide__num" data-i18n="mb.day">3</span><span class="slide__numlbl" data-i18n-html="mb.daylbl">– 7 يناير<br>2027</span></div>
+          <h2 data-i18n="mb.title">دورة التسويق المتكاملة</h2>
+          <p class="slide__sub" data-i18n="mb.hook">من فهم العميل لحملة ميتا مبنية بإيدك.</p>
+          <ul class="chips">
+            <li class="chip" data-i18n="chip.days">5 أيام</li>
+            <li class="chip" data-i18n="chip.hours">20 ساعة</li>
+            <li class="chip" data-i18n="chip.project">مشروع تخرّج</li>
+            <li class="chip" data-i18n="chip.oxford">إمكانية شهادة Oxford</li>
+          </ul>
+          <div class="slide__foot">
+            <div class="price"><b>20</b><span data-i18n="jod">دينار أردني</span></div>
+            <a class="btn btn--light" href="#register" data-course="mb" data-i18n="cta.thisCourse">سجّل بهالدورة</a>
+          </div>
+        </article>
+        <article class="slide" id="slide-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
+          <div class="slide__big"><span class="slide__num">31</span><span class="slide__numlbl" data-i18n-html="ai.daylbl">يناير – 4 فبراير<br>2027</span></div>
+          <h2>AI Marketing</h2>
+          <p class="slide__sub" data-i18n="ai.hook">عدّة تسويق كاملة بالذكاء الاصطناعي، بتبنيها قطعة قطعة.</p>
+          <ul class="chips">
+            <li class="chip" data-i18n="chip.days">5 أيام</li>
+            <li class="chip" data-i18n="chip.hours">20 ساعة</li>
+            <li class="chip" data-i18n="chip.project">مشروع تخرّج</li>
+            <li class="chip" data-i18n="chip.pieces">7 قطع بعدّتك</li>
+          </ul>
+          <div class="slide__foot">
+            <div class="price"><b>20</b><span data-i18n="jod">دينار أردني</span></div>
+            <a class="btn btn--light" href="#register" data-course="ai" data-i18n="cta.thisCourse">سجّل بهالدورة</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <a class="hero__scroll" href="#courses"><span><span data-i18n="scroll">انزل للتفاصيل</span><i aria-hidden="true"></i></span></a>
+</section>
+
+<!-- ========== COURSES ========== -->
+<section class="sec" id="courses" aria-labelledby="coursesTitle">
+  <div class="shell">
+    <div class="sec__head rv">
+      <span class="kicker" data-i18n="courses.kicker">الدورات</span>
+      <h2 id="coursesTitle" data-i18n="courses.title">مش محاضرات. شغل على مشروع حقيقي.</h2>
+      <p data-i18n="courses.lead">كل يوم بيضيف قطعة للّي قبله، وآخر يوم بتعرض شغلك قدّام لجنة وبتطلع بمشروع للبورتفوليو.</p>
+    </div>
+
+    <div class="facts rv" role="list">
+      <div class="fact" role="listitem"><b>5</b><span data-i18n="fact.days">أيام لكل دورة</span></div>
+      <div class="fact" role="listitem"><b>20</b><span data-i18n="fact.hours">ساعة تدريبية</span></div>
+      <div class="fact" role="listitem"><b>1</b><span data-i18n="fact.project">مشروع تخرّج تطبيقي</span></div>
+      <div class="fact" role="listitem"><b>20</b><span data-i18n="fact.price">دينار للدورة</span></div>
+    </div>
+
+    <div class="courses" style="margin-top:28px">
+      <!-- Course 1 -->
+      <article class="card rv" id="course-mb" aria-labelledby="mbTitle">
+        <div class="card__top">
+          <span class="tag" data-i18n="mb.tag">الدورة الأولى · Marketing Bootcamp</span>
+          <h3 id="mbTitle" data-i18n="mb.title">دورة التسويق المتكاملة</h3>
+          <p class="card__en" data-i18n="mb.alt">مسوّق من أول يوم</p>
+          <p class="card__hook" data-i18n="mb.hook2">5 أيام، فريق، مشروع تجاري حقيقي، وحملة ميتا إنت بنيتها.</p>
+        </div>
+        <dl class="meta">
+          <div><dt data-i18n="m.date">الموعد</dt><dd data-i18n="mb.date">3–7 يناير</dd></div>
+          <div><dt data-i18n="m.hours">المدة</dt><dd data-i18n="m.hoursv">20 ساعة · 5 أيام</dd></div>
+          <div><dt data-i18n="m.price">السعر</dt><dd class="big" data-i18n="m.pricev">20 د.أ</dd></div>
+        </dl>
+        <div class="card__body">
+          <h4 data-i18n="m.outs">بتطلع ومعك</h4>
+          <ul class="outs">
+            <li data-i18n="mb.o1">حملة ميتا كاملة بنيتها بإيدك جوّا Ads Manager</li>
+            <li data-i18n="mb.o2">قمع تسويقي بالأرقام: بتحسب الميزانية من الهدف</li>
+            <li data-i18n="mb.o3">بيرسونا وتموضع ووعد براند مبنيين على مقابلات عملاء حقيقيين</li>
+            <li data-i18n="mb.o4">خطة احتفاظ وولاء، ومشروع جاهز للبورتفوليو</li>
+          </ul>
+          <div class="note"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1l2.4 4.9 5.4.8-3.9 3.8.9 5.4L10 13.4l-4.8 2.5.9-5.4L2.2 6.7l5.4-.8z"/></svg><span data-i18n-html="mb.cert"><b>الشهادة:</b> شهادة إتمام من فجوة، مع إمكانية الحصول على شهادة من Oxford Training College وفق متطلبات الجهة المانحة وآلية الإصدار عندها.</span></div>
+          <div class="acc">
+            <button class="acc__btn" type="button" aria-expanded="false" aria-controls="mb-days" id="mb-days-btn"><span data-i18n="m.axes">محاور الأيام الخمسة</span><span class="acc__ico" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>
+            <div class="acc__panel" id="mb-days" role="region" aria-labelledby="mb-days-btn"><div>
+              <ol class="days">
+                <li class="day"><span class="day__n">1</span><div><h5 data-i18n="mb.d1t">العميل والسوق</h5><p data-i18n="mb.d1">SWOT بأدلة، بطاقة 4Cs، ومقابلات مع عملاء حقيقيين.</p></div></li>
+                <li class="day"><span class="day__n">2</span><div><h5 data-i18n="mb.d2t">الجمهور والعرض</h5><p data-i18n="mb.d2">شريحة وبيرسونا، جملة تموضع، عرض أقوى، ووعد براند.</p></div></li>
+                <li class="day"><span class="day__n">3</span><div><h5 data-i18n="mb.d3t">الهدف والقمع</h5><p data-i18n="mb.d3">هدف SMART، قمع بالأرقام، شيت KPIs، وسلّم الولاء.</p></div></li>
+                <li class="day"><span class="day__n">4</span><div><h5 data-i18n="mb.d4t">حملة ميتا</h5><p data-i18n="mb.d4">حملة كاملة على 3 مستويات جوّا Ads Manager، 3 إعلانات، وقراءة النتائج.</p></div></li>
+                <li class="day"><span class="day__n">5</span><div><h5 data-i18n="mb.d5t">الاحتفاظ والولاء + Demo Day</h5><p data-i18n="mb.d5">تقسيم RFM، الرد على الشكاوى، برنامج ولاء، وعرض المشروع قدّام لجنة.</p></div></li>
+              </ol>
+              <p class="extra" data-i18n-html="mb.extra"><b>لمين؟</b> لطلاب التسويق الرقمي وأي حدا بدّه يبلّش صح، بدون خبرة سابقة. <b>شو بتحتاج؟</b> لابتوب لكل فريق، موبايل، وحساب فيسبوك.</p>
+            </div></div>
+          </div>
+          <div class="card__cta">
+            <a class="btn btn--blue" href="#register" data-course="mb"><span data-i18n="cta.thisCourse">سجّل بهالدورة</span><svg class="arw" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Course 2 -->
+      <article class="card card--ai rv" id="course-ai" aria-labelledby="aiTitle">
+        <div class="card__top">
+          <span class="tag" data-i18n="ai.tag">الدورة الثانية · AI Marketing</span>
+          <h3 id="aiTitle" data-i18n="ai.title">التسويق بالذكاء الاصطناعي</h3>
+          <p class="card__en">AI Marketing</p>
+          <p class="card__hook" data-i18n="ai.hook2">مش قائمة أدوات. 5 أيام بتشغّل فيها الـAI كمسوّق على مشروع حقيقي.</p>
+        </div>
+        <dl class="meta">
+          <div><dt data-i18n="m.date">الموعد</dt><dd data-i18n="ai.date">31 يناير – 4 فبراير</dd></div>
+          <div><dt data-i18n="m.hours">المدة</dt><dd data-i18n="m.hoursv">20 ساعة · 5 أيام</dd></div>
+          <div><dt data-i18n="m.price">السعر</dt><dd class="big" data-i18n="m.pricev">20 د.أ</dd></div>
+        </dl>
+        <div class="card__body">
+          <h4 data-i18n="m.outs">بتطلع ومعك</h4>
+          <ul class="outs">
+            <li data-i18n="ai.o1">مكتبة برومبتات مجرّبة، ومساعد ذكي بيحكي بصوت البراند</li>
+            <li data-i18n="ai.o2">بيرسونا وتحليل منافسين وخطة محتوى 30 يوم</li>
+            <li data-i18n="ai.o3">محتوى جاهز: كاروسيل، صور منتج، وريل</li>
+            <li data-i18n="ai.o4">أتمتة شغّالة، وصفحة هبوط منشورة ومربوطة بالطلب</li>
+          </ul>
+          <div class="note"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1l2.4 4.9 5.4.8-3.9 3.8.9 5.4L10 13.4l-4.8 2.5.9-5.4L2.2 6.7l5.4-.8z"/></svg><span data-i18n-html="ai.cert"><b>الشهادة:</b> شهادة إتمام من فجوة | Marketing Gap.</span></div>
+          <div class="acc">
+            <button class="acc__btn" type="button" aria-expanded="false" aria-controls="ai-days" id="ai-days-btn"><span data-i18n="m.axes">محاور الأيام الخمسة</span><span class="acc__ico" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>
+            <div class="acc__panel" id="ai-days" role="region" aria-labelledby="ai-days-btn"><div>
+              <ol class="days">
+                <li class="day"><span class="day__n">1</span><div><h5 data-i18n="ai.d1t">الأساس والبرومبت</h5><p data-i18n="ai.d1">برومبت بـ5 طبقات، كشف المعلومات المخترعة، ومكتبة 10 برومبتات.</p></div></li>
+                <li class="day"><span class="day__n">2</span><div><h5 data-i18n="ai.d2t">المساعد الذكي</h5><p data-i18n="ai.d2">مساعد محمّل بمعلومات المشروع، بيرسونا، منافسين، وخطة محتوى 30 يوم.</p></div></li>
+                <li class="day"><span class="day__n">3</span><div><h5 data-i18n="ai.d3t">صناعة المحتوى</h5><p data-i18n="ai.d3">صور منتج من صورة موبايل، كاروسيل 6 سلايدات، وريل 15 ثانية.</p></div></li>
+                <li class="day"><span class="day__n">4</span><div><h5 data-i18n="ai.d4t">الأتمتة</h5><p data-i18n="ai.d4">ربط الـAI بأدواتك، وأتمتة وحدة شغّالة من أولها لآخرها.</p></div></li>
+                <li class="day"><span class="day__n">5</span><div><h5 data-i18n="ai.d5t">المواقع + Demo Day</h5><p data-i18n="ai.d5">صفحة هبوط بالـAI بدون كود، وعرض العدّة كاملة قدّام لجنة وصاحبة المشروع.</p></div></li>
+              </ol>
+              <p class="extra" data-i18n-html="ai.extra"><b>لمين؟</b> لخرّيجي Marketing Bootcamp بالأساس، ولطلاب التسويق وأصحاب المشاريع الصغيرة. <b>شو بتحتاج؟</b> لابتوب، موبايل، حساب Google، وحساب على أداة AI (النسخ المجانية بتكفي). بعد الدورة في يوم ميداني لشركة بتشتغل بالـAI، برّا الـ20 ساعة.</p>
+            </div></div>
+          </div>
+          <div class="card__cta">
+            <a class="btn btn--blue" href="#register" data-course="ai"><span data-i18n="cta.thisCourse">سجّل بهالدورة</span><svg class="arw" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== REGISTER ========== -->
+<section class="sec reg" id="register" aria-labelledby="regTitle">
+  <div class="shell reg__grid">
+    <div class="rv">
+      <span class="kicker" data-i18n="reg.kicker">التسجيل</span>
+      <h2 id="regTitle" data-i18n="reg.title">نموذج واحد للدورتين</h2>
+      <p style="color:var(--ink-2);margin:0 0 20px" data-i18n="reg.lead">عبّي النموذج واختر دورة وحدة أو الدورتين. فريق فجوة بيتواصل معك لتأكيد مقعدك.</p>
+      <ol class="steps">
+        <li><i>1</i><span data-i18n="reg.s1">عبّي بياناتك الأساسية.</span></li>
+        <li><i>2</i><span data-i18n="reg.s2">اختر الدورة: التسويق المتكاملة، AI Marketing، أو الثنتين.</span></li>
+        <li><i>3</i><span data-i18n="reg.s3">أرسل النموذج، وبنتواصل معك للتأكيد.</span></li>
+      </ol>
+      <div class="pick" aria-live="polite" id="pick">
+        <span data-k="mb" data-i18n="mb.short">التسويق المتكاملة</span>
+        <span data-k="ai">AI Marketing</span>
+      </div>
+    </div>
+    <div class="formbox rv" id="formbox">
+      <div class="formbox__bar">
+        <img src="assets/logo-blue.png" alt="فجوة" width="320" height="164">
+        <small data-i18n="reg.secure">النموذج عبر Google Forms</small>
+      </div>
+      <div id="formSlot"></div>
+      <div class="formbox__direct">
+        <span data-i18n="reg.trouble">النموذج ما ظهر عندك؟</span>
+        <a class="btn btn--blue" id="formDirect" href="#" target="_blank" rel="noopener"><span data-i18n="reg.open">افتح النموذج مباشرة</span><svg class="arw" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRAINERS ========== -->
+<section class="sec" id="trainers" aria-labelledby="trTitle" style="padding-bottom:48px">
+  <div class="shell">
+    <div class="sec__head rv" style="margin-bottom:20px">
+      <span class="kicker" data-i18n="tr.kicker">فريق التدريب</span>
+      <h2 id="trTitle" data-i18n="tr.title">المدرّبون</h2>
+    </div>
+    <div class="trainers rv">
+      <div class="trainer"><span class="trainer__av" aria-hidden="true" data-i18n="tr.k.i">ك</span><div><h3 data-i18n="tr.k.n">كمال البنّا</h3><p data-i18n="tr.k.b">شريك مؤسس ومدرّب في فجوة، ومدير التسويق لعلامة WASL في فلسطين. مدرّب مرخّص من Oxford Training College، وساهم بتدريب أكثر من 500 متدرّب.</p></div></div>
+      <div class="trainer"><span class="trainer__av" aria-hidden="true" data-i18n="tr.x.i">خ</span><div><h3 data-i18n="tr.x.n">خالد الخزاعلة</h3><p data-i18n="tr.x.b">شريك مؤسس ومدرّب رئيسي في فجوة، ومدرّب مرخّص من Oxford Training College. صمّم وقدّم 5 برامج تسويقية وورشات لأكثر من 500 متدرّب.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:24px" aria-label="سجّل الآن">
+  <div class="shell">
+    <div class="band rv">
+      <div>
+        <h2 data-i18n="band.t">المقاعد محدودة. احجز مقعدك.</h2>
+        <p data-i18n="band.p">3–7 يناير · 31 يناير – 4 فبراير · 20 دينار للدورة</p>
+      </div>
+      <a class="btn btn--light" href="#register" data-i18n="cta.register">سجّل الآن</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="shell foot">
+    <img src="assets/logo-blue.png" alt="فجوة · Marketing Gap" width="320" height="164">
+    <span data-i18n="foot">فجوة · مدرسة السوق | Marketing Gap — تحويل المعرفة النظرية إلى تطبيق عملي.</span>
+  </div>
+</footer>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <a class="btn btn--light" href="#register" tabindex="-1" data-i18n="cta.register">سجّل الآن</a>
+  <a class="btn btn--ghost" href="#courses" tabindex="-1" data-i18n="nav.courses">الدورات</a>
+</div>
+
+<script>
+/* ================================================================
+   CONFIG — the only thing to edit when the form link changes.
+   FORM_VIEW: the form's public link (…/viewform)
+   Leave empty and the page shows a "link coming" state instead.
+   ================================================================ */
+const FORM_VIEW = "https://docs.google.com/forms/d/e/1FAIpQLSe3IUwB8RAgOn5Mna9fnsS9rsAWcc2G55TvQGW6ZxpjqrJ2Sg/viewform";
+
+/* ---------------- i18n ---------------- */
+const EN = {
+  "skip":"Skip to courses",
+  "nav.courses":"Courses","nav.register":"Register","nav.trainers":"Trainers",
+  "cta.register":"Register now","cta.details":"See both courses","cta.thisCourse":"Register for this course",
+  "hero.eyebrow":"Fajwa · School of the Market | Marketing Gap",
+  "hero.t1":"Two hands-on courses.","hero.t2":"A real project, built by you.",
+  "hero.lead":"5 days each, 20 training hours, and a graduation project you present to a panel. Join one course or both.",
+  "switch.label":"Courses","switch.choose":"Choose a course","prev":"Previous","next":"Next",
+  "mb.short":"Integrated Marketing","mb.day":"3","mb.daylbl":"– 7 January<br>2027",
+  "mb.title":"Integrated Marketing Course","mb.hook":"From understanding the customer to a Meta campaign you build yourself.",
+  "ai.daylbl":"January – 4 February<br>2027","ai.hook":"A complete AI marketing toolkit, built piece by piece.",
+  "chip.days":"5 days","chip.hours":"20 hours","chip.project":"Graduation project","chip.oxford":"Oxford certificate option","chip.pieces":"7-piece toolkit",
+  "jod":"JOD","scroll":"Scroll for details",
+  "courses.kicker":"Courses","courses.title":"Not lectures. Work on a real project.",
+  "courses.lead":"Each day builds on the last. On the final day you present your work to a panel and leave with a portfolio project.",
+  "fact.days":"days per course","fact.hours":"training hours","fact.project":"hands-on graduation project","fact.price":"JOD per course",
+  "mb.tag":"Course 1 · Marketing Bootcamp","mb.alt":"A Marketer From Day One",
+  "mb.hook2":"5 days, a team, a real business, and a Meta campaign you built.",
+  "m.date":"Dates","m.hours":"Length","m.price":"Price","m.hoursv":"20 hrs · 5 days","m.pricev":"20 JOD",
+  "mb.date":"3–7 January","ai.date":"31 Jan – 4 Feb",
+  "m.outs":"You leave with","m.axes":"The five days",
+  "mb.o1":"A full Meta campaign you built yourself in Ads Manager",
+  "mb.o2":"A marketing funnel in numbers: budget calculated from the goal",
+  "mb.o3":"Persona, positioning and brand promise based on real customer interviews",
+  "mb.o4":"A retention and loyalty plan, plus a portfolio-ready project",
+  "mb.cert":"<b>Certificate:</b> a Fajwa certificate of completion, with the option of a certificate from Oxford Training College, subject to the issuing body’s requirements and process.",
+  "mb.d1t":"Customer & market","mb.d1":"Evidence-based SWOT, a 4Cs card, and interviews with real customers.",
+  "mb.d2t":"Audience & offer","mb.d2":"Segment and persona, a positioning statement, a stronger offer, and a brand promise.",
+  "mb.d3t":"Goal & funnel","mb.d3":"A SMART goal, a funnel in numbers, a KPI sheet, and the loyalty ladder.",
+  "mb.d4t":"Meta campaign","mb.d4":"A full three-level campaign in Ads Manager, 3 ads, and reading the results.",
+  "mb.d5t":"Retention & loyalty + Demo Day","mb.d5":"RFM segmentation, handling complaints, a loyalty programme, and presenting to a panel.",
+  "mb.extra":"<b>Who it’s for:</b> digital marketing students and anyone who wants to start right. No experience needed. <b>Bring:</b> a laptop per team, your phone, and a Facebook account.",
+  "ai.tag":"Course 2 · AI Marketing","ai.title":"Marketing with AI",
+  "ai.hook2":"Not a list of tools. 5 days running AI like a marketer, on a real project.",
+  "ai.o1":"A tested prompt library and an AI assistant that speaks in the brand’s voice",
+  "ai.o2":"Persona, competitor analysis and a 30-day content plan",
+  "ai.o3":"Ready content: a carousel, product images and a reel",
+  "ai.o4":"A working automation and a published landing page linked to orders",
+  "ai.cert":"<b>Certificate:</b> a certificate of completion from Fajwa | Marketing Gap.",
+  "ai.d1t":"Foundations & prompting","ai.d1":"Five-layer prompts, spotting made-up facts, and a 10-prompt library.",
+  "ai.d2t":"AI assistant","ai.d2":"An assistant loaded with the project, persona, competitors and a 30-day content plan.",
+  "ai.d3t":"Content creation","ai.d3":"Product images from a phone photo, a 6-slide carousel and a 15-second reel.",
+  "ai.d4t":"Automation","ai.d4":"Connecting AI to your tools, and one automation working end to end.",
+  "ai.d5t":"Websites + Demo Day","ai.d5":"A no-code AI landing page, and presenting the full toolkit to a panel and the business owner.",
+  "ai.extra":"<b>Who it’s for:</b> Marketing Bootcamp graduates first, plus marketing students and small business owners. <b>Bring:</b> a laptop, your phone, a Google account and an account on an AI tool (free plans are enough). A field visit to a company that works with AI follows the course, outside the 20 hours.",
+  "reg.kicker":"Registration","reg.title":"One form for both courses",
+  "reg.lead":"Fill in the form and pick one course or both. The Fajwa team will contact you to confirm your seat.",
+  "reg.s1":"Fill in your basic details.","reg.s2":"Choose: Integrated Marketing, AI Marketing, or both.","reg.s3":"Submit, and we’ll contact you to confirm.",
+  "reg.secure":"Form powered by Google Forms","reg.trouble":"Form not showing?","reg.open":"Open the form directly",
+  "reg.soon":"The registration form link is being added. Check back shortly.",
+  "tr.kicker":"Training team","tr.title":"Trainers",
+  "tr.k.i":"K","tr.k.n":"Kamal Albanna","tr.k.b":"Co-founder and trainer at Fajwa, and marketing manager for the WASL brand in Palestine. Licensed trainer through Oxford Training College; has helped train 500+ learners.",
+  "tr.x.i":"K","tr.x.n":"Khaled Al-Khzaleh","tr.x.b":"Co-founder and lead trainer at Fajwa, and licensed trainer through Oxford Training College. Designed and delivered 5 marketing programmes and workshops for 500+ learners.",
+  "band.t":"Seats are limited. Save yours.","band.p":"3–7 Jan · 31 Jan – 4 Feb · 20 JOD per course",
+  "foot":"Fajwa · School of the Market | Marketing Gap — turning theory into practice."
+};
+const AR = {"reg.soon":"رابط نموذج التسجيل قيد الإضافة. ارجع لنا قريبًا."};
+const titles = {ar:"فجوة · سجّل بدورات يناير", en:"Fajwa · Register for the January courses"};
+
+/* capture the Arabic originals from the markup once */
+document.querySelectorAll("[data-i18n]").forEach(el=>{ AR[el.dataset.i18n] ??= el.textContent; });
+document.querySelectorAll("[data-i18n-html]").forEach(el=>{ AR[el.dataset.i18nHtml] ??= el.innerHTML; });
+document.querySelectorAll("[data-i18n-aria]").forEach(el=>{ AR[el.dataset.i18nAria] ??= el.getAttribute("aria-label"); });
+
+let lang = "ar";
+function t(k){ return (lang==="en"?EN:AR)[k] ?? AR[k] ?? k; }
+function setLang(l, save){
+  lang = l;
+  const root = document.documentElement;
+  root.lang = l; root.dir = l==="ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{ el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el=>{ el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+  const b = document.getElementById("langBtn");
+  b.textContent = l==="ar" ? "EN" : "عربي";
+  b.setAttribute("aria-label", l==="ar" ? "Switch to English" : "التبديل إلى العربية");
+  b.lang = l==="ar" ? "en" : "ar";
+  document.title = titles[l];
+  renderForm();
+  if(save){ try{ localStorage.setItem("fajwa-lang", l); }catch(e){} }
+}
+document.getElementById("langBtn").addEventListener("click", ()=> setLang(lang==="ar"?"en":"ar", true));
+
+/* ---------------- form embed ---------------- */
+function embedUrl(u){
+  if(!u) return "";
+  try{ const x = new URL(u); x.searchParams.set("embedded","true"); return x.toString(); }catch(e){ return ""; }
+}
+function renderForm(){
+  const slot = document.getElementById("formSlot");
+  const direct = document.getElementById("formDirect");
+  const src = embedUrl(FORM_VIEW);
+  if(src){
+    if(!slot.querySelector("iframe")){
+      slot.innerHTML = "";
+      const f = document.createElement("iframe");
+      f.src = src; f.loading = "lazy"; f.title = "Google Form";
+      slot.appendChild(f);
+    }
+    direct.href = FORM_VIEW; direct.removeAttribute("aria-disabled");
+    direct.parentElement.hidden = false;
+  } else {
+    slot.innerHTML = '<div class="formbox__empty"><p></p></div>';
+    slot.querySelector("p").textContent = t("reg.soon");
+    direct.parentElement.hidden = true;
+  }
+}
+
+/* ---------------- course switcher ---------------- */
+const hero = document.getElementById("hero");
+const tabs = [...document.querySelectorAll(".switch__tab")];
+const slides = ["slide-mb","slide-ai"].map(id=>document.getElementById(id));
+let idx = 0;
+function go(i, focus){
+  idx = (i + tabs.length) % tabs.length;
+  tabs.forEach((tb,n)=>{ const on = n===idx; tb.setAttribute("aria-selected", on); tb.tabIndex = on?0:-1; slides[n].hidden = !on; });
+  hero.dataset.theme = idx===0 ? "mb" : "ai";
+  if(focus) tabs[idx].focus();
+}
+tabs.forEach((tb,n)=>{
+  tb.addEventListener("click", ()=>go(n));
+  tb.addEventListener("keydown", e=>{
+    const rtl = document.documentElement.dir==="rtl";
+    const fwd = rtl ? "ArrowLeft" : "ArrowRight", back = rtl ? "ArrowRight" : "ArrowLeft";
+    if(e.key===fwd){ e.preventDefault(); go(idx+1,true); }
+    else if(e.key===back){ e.preventDefault(); go(idx-1,true); }
+    else if(e.key==="Home"){ e.preventDefault(); go(0,true); }
+    else if(e.key==="End"){ e.preventDefault(); go(tabs.length-1,true); }
+  });
+});
+document.querySelectorAll(".switch__arrows .icon-btn").forEach(b=> b.addEventListener("click", ()=> go(idx + Number(b.dataset.dir))));
+/* swipe */
+(function(){
+  const el = document.getElementById("switch"); let x0=null, y0=null;
+  el.addEventListener("touchstart", e=>{ x0=e.touches[0].clientX; y0=e.touches[0].clientY; }, {passive:true});
+  el.addEventListener("touchend", e=>{
+    if(x0===null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)*1.3){
+      const rtl = document.documentElement.dir==="rtl";
+      go(idx + ((dx<0) !== rtl ? 1 : -1));
+    }
+    x0=null;
+  }, {passive:true});
+})();
+
+/* ---------------- accordions ---------------- */
+document.querySelectorAll(".acc__btn").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const open = btn.getAttribute("aria-expanded")!=="true";
+    btn.setAttribute("aria-expanded", open);
+    document.getElementById(btn.getAttribute("aria-controls")).classList.toggle("open", open);
+  });
+});
+
+/* ---------------- course chips in register section ---------------- */
+const pick = document.getElementById("pick");
+document.querySelectorAll("[data-course]").forEach(a=>{
+  a.addEventListener("click", ()=>{
+    pick.querySelectorAll("span").forEach(s=> s.classList.toggle("on", s.dataset.k===a.dataset.course));
+  });
+});
+
+/* ---------------- header / dock / reveal ---------------- */
+const top_ = document.getElementById("top"), dock = document.getElementById("dock");
+const reg = document.getElementById("register");
+function onScroll(){
+  const y = window.scrollY, h = hero.offsetHeight;
+  top_.classList.toggle("scrolled", y > h - 80);
+  const r = reg.getBoundingClientRect();
+  const inReg = r.top < innerHeight && r.bottom > 0;
+  const show = y > h*0.6 && !inReg;
+  dock.classList.toggle("show", show);
+  dock.setAttribute("aria-hidden", !show);
+  dock.querySelectorAll("a").forEach(a=> a.tabIndex = show ? 0 : -1);
+}
+addEventListener("scroll", onScroll, {passive:true}); addEventListener("resize", onScroll);
+
+document.body.classList.remove("no-js");
+if("IntersectionObserver" in window){
+  const io = new IntersectionObserver(es=> es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".rv").forEach(el=> io.observe(el));
+} else document.querySelectorAll(".rv").forEach(el=> el.classList.add("in"));
+
+/* ---------------- init ---------------- */
+let initial = "ar";
+const qp = new URLSearchParams(location.search).get("lang");
+if(qp==="en"||qp==="ar") initial = qp;
+else { try{ initial = localStorage.getItem("fajwa-lang") || "ar"; }catch(e){} }
+setLang(initial, false);
+go(0);
+onScroll();
+</script>
+</body>
+</html>
