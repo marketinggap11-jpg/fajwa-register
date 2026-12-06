@@ -277,6 +277,21 @@ section{padding:72px 0}
 .total.show{display:flex;animation:up .4s var(--ease)}
 .total b{color:var(--blue);font-size:16px}
 
+/* whatsapp */
+.wa{display:flex;align-items:center;gap:14px;margin-top:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:14px 16px;color:#fff;transition:background .25s}
+.wa:hover{background:rgba(255,255,255,.14)}
+.wa .i{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center}
+.wa .i svg{width:22px;height:22px}
+.wa small{display:block;font-size:12.5px;color:rgba(255,255,255,.7)}
+.wa b{font-weight:600;font-size:15px}
+.wa .num{margin-inline-start:auto;font-size:14px;color:rgba(255,255,255,.85)}
+.wa-inline{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:600}
+.wa-inline svg{width:16px;height:16px}
+.done .btn-line{margin-top:18px;height:46px}
+.done .btn-line svg{width:18px;height:18px}
+footer a{display:inline-flex;align-items:center;gap:8px;color:#fff}
+footer a svg{width:18px;height:18px}
+
 footer{background:var(--blue);color:rgba(255,255,255,.7);font-size:13.5px;padding:0 0 110px}
 footer .wrap{border-top:1px solid rgba(255,255,255,.15);padding-top:26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 footer img{height:28px;width:auto}
@@ -555,7 +570,7 @@ footer img{height:28px;width:auto}
       <details><summary>هل سأرى بيئة عمل حقيقية؟<i></i></summary><p class="a"><b>نعم.</b> دورة الذكاء الاصطناعي تُختم بزيارة ميدانية لشركة في سوق العمل، بالتنسيق مع الجامعة الهاشمية.</p></details>
       <details><summary>ما الشهادات التي سأحصل عليها؟<i></i></summary><p class="a">يمكنك الحصول على <b>3 شهادات</b>: من الجامعة الهاشمية، ومن <span class="lat">Oxford Training College</span> البريطانية، ومن فجوة.</p></details>
       <details><summary>هل أستطيع التسجيل في الدورتين؟<i></i></summary><p class="a"><b>نعم، وننصح بذلك.</b> تبدأ بالأساس، ثم تضيف قوة الذكاء الاصطناعي.</p></details>
-      <details><summary>كيف أعرف أن مقعدي تأكّد؟<i></i></summary><p class="a">بعد التسجيل <b>يتواصل معك فريق فجوة على واتساب</b> لتأكيد المقعد وطريقة الدفع.</p></details>
+      <details><summary>كيف أعرف أن مقعدي تأكّد؟<i></i></summary><p class="a">بعد التسجيل <b>يتواصل معك فريق فجوة على واتساب</b> لتأكيد المقعد وطريقة الدفع. ولأي سؤال: <a class="wa-inline" href="https://wa.me/962775205739?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%D9%81%D8%AC%D9%88%D8%A9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span class="lat">0775205739</span></a></p></details>
     </div>
   </div>
 </section>
@@ -568,6 +583,7 @@ footer img{height:28px;width:auto}
       <h2 class="h2">دقيقة واحدة، ومقعدك محجوز.</h2>
       <p class="lead">المقاعد محدودة لكل فوج. سجّل الآن، ونحن نتواصل معك.</p>
       <ol class="steps"><li>اختر الدورة واكتب بياناتك.</li><li>نتواصل معك على واتساب لتأكيد المقعد.</li><li>تنضم إلى مجموعة الفوج، وتبدأ.</li></ol>
+      <a class="wa" href="https://wa.me/962775205739?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%D9%81%D8%AC%D9%88%D8%A9" target="_blank" rel="noopener"><span class="i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span><span><small>عندك سؤال قبل التسجيل؟</small><b>راسلنا على واتساب</b></span><span class="num lat">0775205739</span></a>
     </div>
     <div class="form">
       <form id="f" novalidate>
@@ -595,7 +611,8 @@ footer img{height:28px;width:auto}
       <div class="done" id="done">
         <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
         <h3>تم استلام طلبك.</h3>
-        <p>سيتواصل معك فريق فجوة على واتساب قريبًا لتأكيد مقعدك.</p>
+        <p>سيتواصل معك فريق فجوة على واتساب قريبًا لتأكيد مقعدك من الرقم <span class="lat">0775205739</span>.</p>
+        <a class="btn btn-line" href="https://wa.me/962775205739?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%D9%81%D8%AC%D9%88%D8%A9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>راسلنا الآن</a>
       </div>
     </div>
   </div>
@@ -606,6 +623,7 @@ footer img{height:28px;width:auto}
   <div class="wrap">
     <img src="assets/logo-white.png" alt="فجوة" width="112" height="28">
     <span>فجوة · مدرسة السوق — نسدّ الفجوة بين المعرفة والسوق.</span>
+    <a href="https://wa.me/962775205739?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%D9%81%D8%AC%D9%88%D8%A9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span class="lat">0775205739</span></a>
   </div>
 </footer>
 
