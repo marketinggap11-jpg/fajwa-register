@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فجوة · مدرسة السوق — سجّل في دورات يناير</title>
+<meta name="theme-color" content="#00078D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* دليل العلامة: خلفية F9F8F5 (50%) · أزرق 00078D (25%) · نص 000 (15%) · بطاقات E6E2DC (10%) — بلا أبيض صافٍ، بلا تدرّجات، بلا ذهبي */
+:root{
+  --bg:#F9F8F5; --card:#E6E2DC; --ink:#000; --blue:#00078D;
+  --ink2:rgba(0,0,0,.68); --ink3:rgba(0,0,0,.46); --line:rgba(0,0,0,.12);
+  --on:#F9F8F5; --on2:rgba(249,248,245,.74); --onl:rgba(249,248,245,.22);
+  --r:24px; --rs:16px; --gut:20px; --shell:1120px;
+  --ease:cubic-bezier(.16,.84,.24,1);
+  --dock:76px;
+}
+@media(min-width:760px){:root{--gut:36px}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Readex Pro",system-ui,Tahoma,sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{line-height:1.25}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.shell{max-width:var(--shell);margin-inline:auto;padding-inline:var(--gut)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.on-blue :focus-visible{outline-color:var(--on)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:999px;border:2px solid transparent;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),background .25s,color .25s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn--blue{background:var(--blue);color:var(--on)}
+.btn--light{background:var(--on);color:var(--blue)}
+.btn--ghost{border-color:var(--onl);color:var(--on)}
+.btn--ghost:hover{border-color:var(--on)}
+@media(hover:hover){.btn--blue:hover,.btn--light:hover{transform:translateY(-2px)}}
+.btn svg{width:16px;height:16px;flex-shrink:0}
+.btn--wide{width:100%}
+
+/* header */
+.top{position:fixed;inset-inline:0;top:0;z-index:60;padding-top:env(safe-area-inset-top);color:var(--on);transition:background .3s,color .3s,box-shadow .3s}
+.top.on{background:rgba(249,248,245,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.top__row{height:64px;display:flex;align-items:center;gap:12px}
+.logo{display:block;height:34px}
+.logo img{height:34px;width:auto}
+.logo .b{display:none}
+.top.on .logo .w{display:none}
+.top.on .logo .b{display:block}
+.nav{display:none;gap:2px;margin-inline-start:auto}
+.nav a{font-size:15px;text-decoration:none;padding:8px 14px;border-radius:999px;opacity:.8}
+.nav a:hover{opacity:1}
+.top .btn{min-height:42px;padding:8px 18px;font-size:14px;margin-inline-start:auto;background:var(--on);color:var(--blue)}
+.top.on .btn{background:var(--blue);color:var(--on)}
+@media(min-width:960px){.nav{display:flex}.top .btn{margin-inline-start:10px}}
+.prog{position:absolute;bottom:0;inset-inline-start:0;height:3px;background:var(--blue);width:0}
+
+/* sections */
+.sec{padding-block:72px;position:relative}
+@media(min-width:960px){.sec{padding-block:110px}}
+.kick{display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:var(--blue);margin-bottom:12px}
+.kick span{order:1;margin-inline-end:10px}
+.kick::before{content:"";order:2;width:26px;height:2px;background:currentColor}
+.kick::after{content:"";order:3;width:8px;height:8px;border-radius:50%;background:currentColor}
+.h2{font-size:clamp(1.75rem,1.25rem + 2.2vw,2.8rem);font-weight:700}
+.lead{color:var(--ink2);margin-top:12px;max-width:52ch;font-size:clamp(1rem,.97rem + .25vw,1.12rem)}
+.head{margin-bottom:32px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ============ HERO (أزرق كامل) ============ */
+.hero{background:var(--blue);color:var(--on);min-height:100svh;padding-top:calc(88px + env(safe-area-inset-top));padding-bottom:0;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.hero__grid{flex:1;display:grid;gap:36px;align-content:center;padding-bottom:36px}
+@media(min-width:1000px){.hero__grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px}}
+.live{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border-radius:999px;border:1px solid var(--onl);font-size:13px;font-weight:600}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--on);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(249,248,245,.6)}70%{box-shadow:0 0 0 9px rgba(249,248,245,0)}100%{box-shadow:0 0 0 0 rgba(249,248,245,0)}}
+.hero h1{font-size:clamp(2.3rem,1.5rem + 3.6vw,4rem);font-weight:700;margin:18px 0 16px;line-height:1.2}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.4em);animation:wIn .7s var(--ease) forwards}
+@keyframes wIn{to{opacity:1;transform:none}}
+.hero h1 mark{background:none;color:inherit;position:relative;white-space:nowrap}
+.hero h1 mark::after{content:"";position:absolute;inset-inline:-2px;bottom:-.12em;height:.09em;border-radius:99px;background:var(--on);transform:scaleX(0);transform-origin:right;animation:under .8s 1.3s var(--ease) forwards}
+@keyframes under{to{transform:scaleX(1)}}
+.hero__lead{color:var(--on2);font-size:clamp(1.02rem,.98rem + .35vw,1.2rem);max-width:40ch}
+.hero__lead b{color:var(--on)}
+.hero__cta{display:grid;gap:10px;margin-top:26px}
+@media(min-width:520px){.hero__cta{display:flex;flex-wrap:wrap}}
+.hero__note{margin-top:14px;font-size:13px;color:var(--on2);display:flex;align-items:center;gap:8px}
+.hero__note::before{content:"";width:16px;height:2px;background:var(--on2)}
+
+/* visual: عنصر الفجوة + تذاكر الدورات تعبره */
+.vis{position:relative;height:340px;max-width:520px;width:100%;margin-inline:auto}
+@media(min-width:1000px){.vis{height:460px}}
+.gap{position:absolute;inset:0 6%;display:flex;gap:4%}
+.gap i{flex:1;clip-path:polygon(30% 0,100% 0,70% 100%,0 100%);opacity:0;transform:translateY(30px);animation:gIn 1s var(--ease) forwards}
+.gap i:first-child{background:var(--on);opacity:0;animation-delay:.2s}
+.gap i:last-child{background:var(--card);animation-delay:.35s}
+@keyframes gIn{to{opacity:.16;transform:none}}
+.tk{position:absolute;width:min(78%,330px);border-radius:20px;padding:18px 20px;color:var(--ink);box-shadow:0 24px 50px -24px rgba(0,0,0,.55);opacity:0}
+.tk small{font-size:12px;font-weight:600;color:var(--blue)}
+.tk h3{font-size:1.15rem;font-weight:700;margin:2px 0 10px}
+.tk__row{display:flex;justify-content:space-between;align-items:center;border-top:1.5px dashed var(--line);padding-top:10px;font-size:13px}
+.tk__row b{font-size:1.25rem;color:var(--blue)}
+.tk ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:4px;font-size:13.5px}
+.tk li{display:flex;gap:8px;align-items:center}
+.tk li::before{content:"";width:14px;height:14px;border-radius:50%;flex-shrink:0;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23F9F8F5' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/10px no-repeat}
+.tk--1{background:var(--bg);top:6%;inset-inline-start:0;animation:t1 .9s .7s var(--ease) forwards,float 6s 1.6s ease-in-out infinite}
+.tk--2{background:var(--card);bottom:4%;inset-inline-end:0;animation:t2 .9s .95s var(--ease) forwards,float 6s 1.9s ease-in-out infinite reverse}
+@keyframes t1{from{opacity:0;transform:translate(40px,20px) rotate(0)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes t2{from{opacity:0;transform:translate(-40px,20px) rotate(0)}to{opacity:1;transform:rotate(2.5deg)}}
+@keyframes float{50%{translate:0 -8px}}
+@media(max-width:999px){
+  .vis{height:auto;display:grid;gap:14px;padding:10px 0 6px}
+  .gap{inset:0 10%}
+  .tk{position:relative;inset:auto!important;width:86%}
+  .tk--2{justify-self:end}
+}
+
+/* شريط المهارات المتحرك */
+.marq{border-top:1px solid var(--onl);overflow:hidden;padding:16px 0;white-space:nowrap;position:relative}
+.marq__t{display:inline-flex;gap:28px;animation:marq 28s linear infinite;padding-inline-end:28px;font-weight:600;font-size:15px;color:var(--on2)}
+.marq__t span{display:inline-flex;align-items:center;gap:28px}
+.marq__t span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--on2)}
+@keyframes marq{to{transform:translateX(50%)}}
+
+/* ============ اختبر فجوتك ============ */
+.quiz{display:grid;gap:20px}
+@media(min-width:960px){.quiz{grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}}
+.qs{display:grid;gap:10px}
+.q{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:14px 14px 14px 12px;border-radius:var(--rs);background:var(--bg);border:2px solid var(--line);transition:border-color .3s,background .3s}
+.q p{font-size:15.5px;font-weight:600;line-height:1.5}
+.q.no{border-color:var(--blue)}
+.yn{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--card);flex-shrink:0}
+.yn button{border:0;background:transparent;min-width:52px;min-height:38px;padding:4px 10px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink2);transition:background .25s,color .25s}
+.yn button[aria-pressed="true"]{background:var(--bg);color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.yn button.n[aria-pressed="true"]{background:var(--blue)}
+.res{background:var(--blue);color:var(--on);border-radius:var(--r);padding:26px 24px;position:sticky;top:84px}
+.res small{font-size:13px;color:var(--on2);font-weight:600}
+.meter{display:flex;gap:6px;margin:12px 0 16px}
+.meter i{flex:1;height:10px;border-radius:99px;background:var(--onl);transition:background .4s var(--ease)}
+.meter i.on{background:var(--on)}
+.res h3{font-size:clamp(1.4rem,1.15rem + 1vw,1.9rem);font-weight:700}
+.res p{color:var(--on2);margin:8px 0 18px;font-size:15px}
+.res__in{transition:opacity .3s,transform .3s}
+.res__in.swap{opacity:0;transform:translateY(8px)}
+
+/* ============ نقاط القوة ============ */
+.str-sec{background:var(--blue);color:var(--on)}
+.str-sec .kick{color:var(--on)}
+.str-sec .s{border-color:var(--bg)}
+.str-sec .s h3{color:var(--ink)}
+.str{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:960px){.str{grid-template-columns:repeat(4,1fr);gap:16px}}
+.s{background:var(--bg);border:2px solid var(--line);border-radius:var(--r);padding:22px 18px;display:flex;flex-direction:column;gap:10px;transition:transform .4s var(--ease)}
+@media(hover:hover){.s:hover{transform:translateY(-6px)}}
+.s__ic{width:46px;height:46px;border-radius:14px;background:var(--blue);display:grid;place-items:center}
+.s__ic svg{width:24px;height:24px;stroke:var(--on);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.s h3{font-size:1.05rem;font-weight:700}
+.s p{font-size:14px;color:var(--ink2);line-height:1.6}
+
+/* ============ الدورات ============ */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;border-radius:999px;background:var(--card);margin-bottom:24px;position:relative;max-width:520px}
+.tab{position:relative;z-index:1;border:0;background:transparent;min-height:48px;padding:8px 10px;border-radius:999px;font-weight:600;font-size:14.5px;line-height:1.3;color:var(--ink2);transition:color .3s}
+.tab[aria-selected="true"]{color:var(--on)}
+.tabs__ind{position:absolute;top:5px;bottom:5px;border-radius:999px;background:var(--blue);transition:left .45s var(--ease),width .45s var(--ease)}
+.course{display:none}
+.course.on{display:block;animation:cIn .55s var(--ease)}
+@keyframes cIn{from{opacity:0;transform:translateY(14px)}}
+.c-hd h3{font-size:clamp(1.7rem,1.3rem + 2vw,2.6rem);font-weight:700}
+.c-hd .en{color:var(--ink3);font-size:14px}
+.c-hd .hook{font-size:1.1rem;margin-top:10px;max-width:40ch}
+.c-hd .hook b{color:var(--blue)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.facts span{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);font-size:14px;font-weight:600}
+.facts span.price{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.flag{font-size:11px;font-weight:600;border:1px dashed var(--blue);color:var(--blue);border-radius:6px;padding:0 6px}
+.facts span.price .flag{border-color:var(--on2);color:var(--on2)}
+
+.learn{background:var(--blue);color:var(--on);border-radius:var(--r);padding:24px 22px;margin-bottom:28px}
+.learn h4{font-size:1.1rem;font-weight:700;margin-bottom:14px}
+.learn ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+@media(min-width:760px){.learn ul{grid-template-columns:1fr 1fr}}
+.learn li{display:flex;gap:12px;align-items:center;font-weight:600;font-size:15.5px;line-height:1.45;opacity:0;transform:translateX(-14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.learn.in li{opacity:1;transform:none}
+.learn li:nth-child(2){transition-delay:.1s}.learn li:nth-child(3){transition-delay:.2s}.learn li:nth-child(4){transition-delay:.3s}
+.learn li i{width:32px;height:32px;border-radius:50%;background:var(--on);color:var(--blue);display:grid;place-items:center;flex-shrink:0;font-style:normal;font-weight:700;font-size:14px}
+
+.c-body{display:grid;gap:24px}
+@media(min-width:960px){.c-body{grid-template-columns:1.4fr 1fr;align-items:start}}
+.tl-h{font-size:1.1rem;font-weight:700;margin-bottom:16px}
+.tl{position:relative;list-style:none;margin:0;padding:0}
+.tl::before{content:"";position:absolute;inset-inline-start:21px;top:22px;bottom:40px;width:2px;background:var(--card)}
+.tl__fill{position:absolute;inset-inline-start:21px;top:22px;width:2px;background:var(--blue);height:0}
+.dy{position:relative;display:grid;grid-template-columns:44px 1fr;gap:14px;padding-bottom:14px}
+.dy__n{width:44px;height:44px;border-radius:50%;background:var(--bg);border:2px solid var(--card);display:grid;place-items:center;font-weight:700;color:var(--ink3);position:relative;z-index:1;transition:all .4s var(--ease)}
+.dy.lit .dy__n{background:var(--blue);border-color:var(--blue);color:var(--on);transform:scale(1.06)}
+.dy__c{border:2px solid var(--line);border-radius:var(--rs);padding:14px 16px;transition:border-color .3s,transform .4s var(--ease)}
+.dy.lit .dy__c{border-color:rgba(0,7,141,.35)}
+.dy__c small{font-size:12px;font-weight:600;color:var(--blue)}
+.dy__c h4{font-size:1.05rem;font-weight:700;margin:1px 0 4px}
+.dy__c p{font-size:14.5px;color:var(--ink2);line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--card);font-weight:600}
+.dy--last .dy__c{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.dy--last .dy__c small,.dy--last .dy__c p{color:var(--on2)}
+.dy--last .chips span{background:var(--onl)}
+
+.side{display:grid;gap:14px}
+@media(min-width:960px){.side{position:sticky;top:90px}}
+.box{background:var(--card);border-radius:var(--r);padding:22px 20px}
+.box--line{background:var(--bg);border:2px solid var(--blue)}
+.box h4{font-size:1.05rem;font-weight:700;margin-bottom:12px}
+.box--blue{background:var(--blue);color:var(--on)}
+.box--blue .kit span{background:rgba(249,248,245,.12);color:var(--on)}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kit span{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;line-height:1.4}
+.info{display:grid;gap:10px;font-size:14px;color:var(--ink2)}
+.info b{color:var(--ink)}
+
+/* ============ المدرّبون ============ */
+.trs{display:grid;gap:16px}
+@media(min-width:760px){.trs{grid-template-columns:1fr 1fr}}
+.tr{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;border:2px solid var(--line);border-radius:var(--r);padding:28px 22px}
+.tr__ph{width:152px;height:152px;border-radius:50%;background:var(--blue);padding:6px;position:relative}
+.tr__ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 20%}
+.tr__ph::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--blue);opacity:.25}
+.tr h3{font-size:1.25rem;font-weight:700}
+.tr .role{font-size:14px;color:var(--blue);font-weight:600}
+.tr ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px;font-size:14.5px;color:var(--ink2)}
+@media(min-width:760px){.tr{flex-direction:row;text-align:start;align-items:center}.tr__ph{width:132px;height:132px;flex-shrink:0}}
+
+/* ============ الأسئلة ============ */
+.faq{display:grid;gap:10px;max-width:820px}
+.fq{border-radius:var(--rs);border:2px solid var(--line);overflow:hidden;transition:border-color .3s,background .3s}
+.fq.open{border-color:var(--blue)}
+.fq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:60px;padding:14px 18px;border:0;background:transparent;text-align:start;font-weight:600;font-size:15.5px}
+.fq button i{width:30px;height:30px;border-radius:50%;background:var(--card);flex-shrink:0;position:relative;transition:transform .4s var(--ease),background .3s}
+.fq button i::before,.fq button i::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:2px;background:var(--ink);transform:translate(-50%,-50%)}
+.fq button i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.fq.open button i{transform:rotate(45deg);background:var(--blue)}
+.fq.open button i::before,.fq.open button i::after{background:var(--on)}
+.fq__p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.fq.open .fq__p{grid-template-rows:1fr}
+.fq__p>div{overflow:hidden}
+.fq__p p{padding:0 18px 18px;color:var(--ink2);font-size:15px}
+.fq__p p b{color:var(--blue)}
+
+/* ============ التسجيل ============ */
+.reg{background:var(--card)}
+.reg__grid{display:grid;gap:24px}
+@media(min-width:960px){.reg__grid{grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}}
+.next{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
+.next li{display:grid;grid-template-columns:36px 1fr;gap:12px;font-size:15px;align-items:center}
+.next li i{font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:14px}
+.form{background:var(--bg);border-radius:var(--r);padding:24px 20px;position:relative;overflow:hidden}
+@media(min-width:760px){.form{padding:30px 28px}}
+.form h3{font-size:1.35rem}
+.form>p{color:var(--ink2);font-size:14.5px;margin:2px 0 18px}
+.lbl{font-size:14px;font-weight:600;margin-bottom:8px;display:block}
+.pickc{display:grid;gap:8px;margin-bottom:16px}
+.pc{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--rs);border:2px solid var(--line);transition:border-color .25s,background .25s;cursor:pointer}
+.pc input{position:absolute;opacity:0;pointer-events:none}
+.pc__b{width:24px;height:24px;border-radius:7px;border:2px solid var(--ink3);flex-shrink:0;display:grid;place-items:center;transition:all .2s}
+.pc__b svg{width:14px;height:14px;opacity:0;transform:scale(.5);transition:all .2s}
+.pc:has(input:checked){border-color:var(--blue);background:rgba(0,7,141,.05)}
+.pc:has(input:checked) .pc__b{background:var(--blue);border-color:var(--blue)}
+.pc:has(input:checked) .pc__b svg{opacity:1;transform:none}
+.pc:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.pc div{flex:1;font-weight:600;font-size:15px;line-height:1.4}
+.pc div small{display:block;font-weight:400;font-size:13px;color:var(--ink3)}
+.pc em{font-style:normal;font-weight:700;color:var(--blue)}
+.fld{display:grid;gap:6px;margin-bottom:12px}
+.fld label{font-size:14px;font-weight:600}
+.fld label small{font-weight:400;color:var(--ink3)}
+.fld input{font:inherit;font-size:16px;min-height:52px;padding:12px 16px;border-radius:var(--rs);border:2px solid var(--line);background:var(--bg);transition:border-color .2s}
+.fld input:focus{outline:0;border-color:var(--blue)}
+.fld input[aria-invalid="true"]{border-color:#B3261E}
+.err{font-size:13px;color:#B3261E;min-height:0}
+.form .btn{margin-top:6px}
+.fine{font-size:12.5px;color:var(--ink3);text-align:center;margin-top:10px}
+.done{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;opacity:0;pointer-events:none;transition:opacity .5s}
+.done.show{opacity:1;pointer-events:auto}
+.done svg{width:84px;height:84px}
+.done circle{stroke-dasharray:240;stroke-dashoffset:240}
+.done path{stroke-dasharray:60;stroke-dashoffset:60}
+.done.show circle{animation:draw .7s var(--ease) forwards}
+.done.show path{animation:draw .5s .55s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h3{margin:16px 0 8px}
+.done p{color:var(--ink2);max-width:34ch;font-size:15px}
+
+/* final + footer */
+.final{background:var(--blue);color:var(--on);border-radius:var(--r);padding:44px 24px;text-align:center}
+.final h2{font-size:clamp(1.6rem,1.2rem + 2vw,2.6rem)}
+.final p{color:var(--on2);margin:10px auto 24px;max-width:44ch}
+.dotline{display:flex;align-items:center;width:110px;margin:0 auto 22px}
+.dotline i{flex:1;height:2px;background:var(--on)}
+.dotline b{width:10px;height:10px;border-radius:50%;background:var(--on)}
+footer{padding:32px 0 calc(var(--dock) + 32px);font-size:14px;color:var(--ink3)}
+@media(min-width:900px){footer{padding-bottom:40px}}
+.foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:22px}
+.foot img{height:32px;width:auto}
+
+/* شريط الحجز الثابت (موبايل) */
+.dock{position:fixed;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:8px;padding:8px;border-radius:22px;background:var(--blue);color:var(--on);box-shadow:0 16px 36px -14px rgba(0,7,141,.7);transform:translateY(160%);transition:transform .45s var(--ease)}
+.dock.show{transform:none}
+.dock div{flex:1;font-size:12.5px;line-height:1.35;padding-inline-start:10px;color:var(--on2);min-width:0}
+.dock div b{display:block;font-size:14px;color:var(--on);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .btn{min-height:46px;padding:8px 20px;font-size:15px}
+.dock .wa{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--onl);display:grid;place-items:center;flex-shrink:0}
+.dock .wa svg{width:22px;height:22px}
+@media(min-width:900px){.dock{display:none}}
+
+/* ===== أداة نقاش: نقاط الاتصال ===== */
+.tp-toggle{position:fixed;bottom:calc(var(--dock) + 16px);inset-inline-start:12px;z-index:70;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);font-weight:600;font-size:12px}
+@media(min-width:900px){.tp-toggle{bottom:20px}}
+.tp-toggle i{width:28px;height:16px;border-radius:99px;background:var(--card);position:relative;transition:background .3s}
+.tp-toggle i::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:inset-inline-start .3s}
+.tp-toggle[aria-pressed="true"] i{background:var(--blue)}
+.tp-toggle[aria-pressed="true"] i::after{inset-inline-start:14px}
+.tp{display:none}
+body.show-tp .tp{display:flex;position:absolute;top:70px;inset-inline:var(--gut);z-index:20;gap:10px;max-width:340px;margin-inline-start:auto;padding:10px 12px;border-radius:14px;background:var(--ink);color:var(--on);font-size:12px;line-height:1.5}
+body.show-tp .tp b{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--on);color:var(--ink);display:grid;place-items:center}
+body.show-tp .tp span{color:var(--on2)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .rv,.learn li,.hero h1 .w,.tk{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+
+<header class="top" id="top">
+  <div class="shell top__row">
+    <a class="logo" href="#hero" aria-label="فجوة · Marketing Gap"><img class="w" src="assets/logo-white.png" alt="فجوة · Marketing Gap" width="320" height="164"><img class="b" src="assets/logo-blue.png" alt="" width="320" height="164"></a>
+    <nav class="nav" aria-label="الأقسام">
+      <a href="#gap">اختبر فجوتك</a>
+      <a href="#courses">الدورات</a>
+      <a href="#trainers">المدرّبون</a>
+      <a href="#faq">أسئلة</a>
+    </nav>
+    <a class="btn" href="#register">سجّل الآن</a>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+
+<main>
+<!-- 1 · HERO -->
+<section class="hero on-blue" id="hero">
+  <div class="shell hero__grid">
+    <div>
+      <span class="live"><i></i>التسجيل مفتوح · دورات يناير 2027</span>
+      <h1 id="h1">لا تدخل أول مقابلة عمل <mark>بيدين فارغتين.</mark></h1>
+      <p class="hero__lead">دورتان تطبيقيتان في <b>5 أيام</b>. تخرج من كل دورة <b>بمشروع حقيقي</b> تضيفه إلى سيرتك الذاتية.</p>
+      <div class="hero__cta">
+        <a class="btn btn--light" href="#register">احجز مقعدك الآن <svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--ghost" href="#courses">اكتشف الدورتين</a>
+      </div>
+      <p class="hero__note">20 دينارًا فقط للدورة · مقاعد محدودة لكل فوج</p>
+    </div>
+    <div class="vis" aria-hidden="true">
+      <div class="gap"><i></i><i></i></div>
+      <div class="tk tk--1">
+        <small>الدورة الأولى · 3–7 يناير</small>
+        <h3>مسوّق من أول يوم</h3>
+        <ul><li>حملة Meta تبنيها بيدك</li><li>مشروع لنشاط تجاري حقيقي</li></ul>
+        <div class="tk__row"><span>5 أيام</span><b>20 دينارًا</b></div>
+      </div>
+      <div class="tk tk--2">
+        <small>الدورة الثانية · 31 يناير – 4 فبراير</small>
+        <h3>التسويق بالذكاء الاصطناعي</h3>
+        <ul><li>محتوى وصور وريلز بالـAI</li><li>صفحة هبوط تعمل دون كود</li></ul>
+        <div class="tk__row"><span>5 أيام</span><b>20 دينارًا</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="marq" aria-hidden="true"><div class="marq__t" id="marq"><span>Meta Ads Manager</span><span>قمع تسويقي بالأرقام</span><span>بيرسونا العميل</span><span>أوامر AI احترافية</span><span>كاروسيل وريلز</span><span>صفحة هبوط</span><span>أتمتة المهام</span><span>عرض أمام لجنة</span></div></div>
+</section>
+
+<!-- 2 · اختبر فجوتك -->
+<section class="sec" id="gap">
+  <div class="shell">
+    <div class="head">
+      <span class="kick rv"><span>اختبر نفسك</span></span>
+      <h2 class="h2 rv d1">كم فجوة بينك وبين سوق العمل؟</h2>
+      <p class="lead rv d2">أجب بصراحة. هل تستطيع اليوم أن…</p>
+    </div>
+    <div class="quiz">
+      <div class="qs rv" id="qs">
+        <div class="q" data-c="mb"><p>تطلق حملة إعلانية كاملة على Meta؟</p><div class="yn"><button class="y" type="button" aria-pressed="false">نعم</button><button class="n" type="button" aria-pressed="false">لا</button></div></div>
+        <div class="q" data-c="mb"><p>تحسب ميزانية الإعلان من هدف المبيعات؟</p><div class="yn"><button class="y" type="button" aria-pressed="false">نعم</button><button class="n" type="button" aria-pressed="false">لا</button></div></div>
+        <div class="q" data-c="mb"><p>تحدّد الجمهور المناسب لأي مشروع؟</p><div class="yn"><button class="y" type="button" aria-pressed="false">نعم</button><button class="n" type="button" aria-pressed="false">لا</button></div></div>
+        <div class="q" data-c="ai"><p>تصنع محتوى جاهزًا للنشر بالذكاء الاصطناعي؟</p><div class="yn"><button class="y" type="button" aria-pressed="false">نعم</button><button class="n" type="button" aria-pressed="false">لا</button></div></div>
+        <div class="q" data-c="ai"><p>تبني صفحة هبوط لمنتج دون أن تكتب كودًا؟</p><div class="yn"><button class="y" type="button" aria-pressed="false">نعم</button><button class="n" type="button" aria-pressed="false">لا</button></div></div>
+      </div>
+      <div class="res rv d1">
+        <small>فجوتك</small>
+        <div class="meter" id="meter"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="res__in" id="resIn"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · نقاط القوة -->
+<section class="sec str-sec on-blue">
+  <div class="shell">
+    <div class="head">
+      <span class="kick rv"><span>لماذا فجوة</span></span>
+      <h2 class="h2 rv d1">هنا تتعلّم بالعمل، لا بالحفظ.</h2>
+    </div>
+    <div class="str">
+      <div class="s rv"><span class="s__ic"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/></svg></span><h3>مشروع حقيقي</h3><p>تعمل على نشاط تجاري موجود فعلًا، من أول ساعة.</p></div>
+      <div class="s rv d1"><span class="s__ic"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-10 10H4v-6z"/></svg></span><h3>70٪ تطبيق</h3><p>كل فكرة تطبّقها في الجلسة نفسها.</p></div>
+      <div class="s rv d2"><span class="s__ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><h3>مدرّبون من السوق</h3><p>يديرون حملات حقيقية اليوم، ودرّبوا أكثر من 500 متدرب.</p></div>
+      <div class="s rv d3"><span class="s__ic"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><h3>20 دينارًا فقط</h3><p>سعر يناسب الطالب، ودورة كاملة بلا اختصار.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · الدورات -->
+<section class="sec" id="courses" style="padding-top:20px">
+  <div class="shell">
+    <div class="head" style="margin-bottom:22px">
+      <span class="kick rv"><span>الدورات</span></span>
+      <h2 class="h2 rv d1">اختر دورتك، وشاهد ما ستتقنه.</h2>
+    </div>
+    <div class="tabs rv" role="tablist" aria-label="الدورات">
+      <span class="tabs__ind" id="ind"></span>
+      <button class="tab" role="tab" aria-selected="true" data-c="mb">مسوّق من أول يوم</button>
+      <button class="tab" role="tab" aria-selected="false" data-c="ai">التسويق بالذكاء الاصطناعي</button>
+    </div>
+
+    <article class="course on" id="c-mb">
+      <div class="c-hd">
+        <h3>مسوّق من أول يوم</h3>
+        <div class="en ltr">Marketing Bootcamp</div>
+        <p class="hook">من صفر خبرة إلى <b>حملة Meta حقيقية</b> بنيتها بيدك، في 5 أيام.</p>
+      </div>
+      <div class="facts"><span class="price">20 دينارًا</span><span>3 – 7 يناير</span><span>5 أيام</span><span>حضوري · فِرق صغيرة</span></div>
+      <div class="learn" data-learn>
+        <h4>بعد الدورة ستستطيع أن:</h4>
+        <ul><li><i>1</i>تبني حملة Meta كاملة بنفسك</li><li><i>2</i>تحسب ميزانية الإعلان من الهدف</li><li><i>3</i>تفهم العميل وتختار الجمهور الصحيح</li><li><i>4</i>تعرض مشروعًا حقيقيًا في مقابلتك</li></ul>
+      </div>
+      <div class="c-body">
+        <div>
+          <h4 class="tl-h">الأيام الخمسة</h4>
+          <ol class="tl" data-tl><span class="tl__fill"></span>
+            <li class="dy"><span class="dy__n">1</span><div class="dy__c"><small>اليوم الأول</small><h4>فهم العميل والسوق</h4><p>تحلّل السوق وتقابل عملاء حقيقيين.</p><div class="chips"><span>SWOT</span><span>المنافسون</span><span>مقابلات عملاء</span></div></div></li>
+            <li class="dy"><span class="dy__n">2</span><div class="dy__c"><small>اليوم الثاني</small><h4>الجمهور والعرض</h4><p>تختار جمهورك وتكتب عرضًا يميّزك.</p><div class="chips"><span>بيرسونا</span><span>التموضع</span><span>وعد العلامة</span></div></div></li>
+            <li class="dy"><span class="dy__n">3</span><div class="dy__c"><small>اليوم الثالث</small><h4>الهدف والأرقام</h4><p>تحسب ما تحتاجه لتصل إلى هدف المبيعات.</p><div class="chips"><span>هدف SMART</span><span>قمع تسويقي</span><span>KPIs</span></div></div></li>
+            <li class="dy"><span class="dy__n">4</span><div class="dy__c"><small>اليوم الرابع</small><h4>يوم Meta الكامل</h4><p>تبني حملتك داخل Ads Manager خطوة بخطوة.</p><div class="chips"><span>حملة كاملة</span><span>3 إعلانات</span><span>قراءة النتائج</span></div></div></li>
+            <li class="dy dy--last"><span class="dy__n">5</span><div class="dy__c"><small>اليوم الخامس</small><h4>الولاء + يوم العرض</h4><p>تتعلّم كيف تحافظ على العميل، ثم تعرض مشروعك أمام لجنة.</p><div class="chips"><span>برنامج ولاء</span><span>Demo Day</span></div></div></li>
+          </ol>
+        </div>
+        <aside class="side">
+          <div class="box box--blue"><h4>تخرج ومعك</h4><div class="kit"><span>حملة Meta جاهزة</span><span>خطة تسويقية</span><span>قمع بالأرقام</span><span>مشروع لملف أعمالك</span></div></div>
+          <div class="box info">
+            <div><b>لمن؟</b> طلاب التسويق من السنة الأولى إلى الثالثة. لا تحتاج خبرة سابقة.</div>
+            <div><b>الشهادة:</b> شهادة إتمام من فجوة، مع إمكانية شهادة من <span class="ltr">Oxford Training College</span>.</div>
+            <div><b>ماذا تحضر؟</b> حاسوبًا محمولًا لكل فريق، وهاتفك، وحساب فيسبوك.</div>
+            <a class="btn btn--blue btn--wide" href="#register" data-go="mb">سجّل في هذه الدورة</a>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <article class="course" id="c-ai">
+      <div class="c-hd">
+        <h3>التسويق بالذكاء الاصطناعي</h3>
+        <div class="en ltr">AI Marketing</div>
+        <p class="hook">لا نعلّمك أدوات فقط. نعلّمك <b>كيف تشغّلها كمسوّق</b> على مشروع حقيقي.</p>
+      </div>
+      <div class="facts"><span class="price">20 دينارًا</span><span>31 يناير – 4 فبراير</span><span>5 أيام · 20 ساعة</span><span>حضوري · عمل فردي</span></div>
+      <div class="learn" data-learn>
+        <h4>بعد الدورة ستستطيع أن:</h4>
+        <ul><li><i>1</i>تكتب أوامر AI تعطيك نتائج احترافية</li><li><i>2</i>تبني مساعدًا ذكيًا يعرف مشروعك</li><li><i>3</i>تصنع صورًا وكاروسيل وريلز بالـAI</li><li><i>4</i>تطلق صفحة هبوط وأتمتة تعمل وحدها</li></ul>
+      </div>
+      <div class="c-body">
+        <div>
+          <h4 class="tl-h">الأيام الخمسة</h4>
+          <ol class="tl" data-tl><span class="tl__fill"></span>
+            <li class="dy"><span class="dy__n">1</span><div class="dy__c"><small>اليوم الأول</small><h4>أساسيات الذكاء الاصطناعي</h4><p>تكتب أوامر دقيقة وتكشف المعلومات الخاطئة.</p><div class="chips"><span>مكتبة 10 أوامر</span><span>قائمة فحص</span></div></div></li>
+            <li class="dy"><span class="dy__n">2</span><div class="dy__c"><small>اليوم الثاني</small><h4>المساعد الذكي</h4><p>تبني مساعدًا يتحدث بصوت العلامة ويحلّل المنافسين.</p><div class="chips"><span>مساعد ذكي</span><span>بيرسونا</span><span>خطة 30 يومًا</span></div></div></li>
+            <li class="dy"><span class="dy__n">3</span><div class="dy__c"><small>اليوم الثالث</small><h4>صناعة المحتوى</h4><p>تحوّل صورة من الهاتف إلى إعلان جاهز.</p><div class="chips"><span>صور منتج</span><span>كاروسيل</span><span>ريل 15 ثانية</span></div></div></li>
+            <li class="dy"><span class="dy__n">4</span><div class="dy__c"><small>اليوم الرابع</small><h4>الأتمتة</h4><p>تجعل المهام المتكررة تعمل وحدها.</p><div class="chips"><span>أتمتة جاهزة</span><span>ساعات موفّرة</span></div></div></li>
+            <li class="dy dy--last"><span class="dy__n">5</span><div class="dy__c"><small>اليوم الخامس</small><h4>صفحة الهبوط + يوم العرض</h4><p>تطلق صفحة لمنتجك دون كود، ثم تعرض عملك أمام لجنة.</p><div class="chips"><span>صفحة هبوط</span><span>Demo Day</span></div></div></li>
+          </ol>
+        </div>
+        <aside class="side">
+          <div class="box box--blue"><h4>تخرج ومعك عدّة من 7 أدوات</h4><div class="kit"><span>مكتبة أوامر</span><span>مساعد ذكي</span><span>بحث الجمهور</span><span>خطة محتوى</span><span>محتوى جاهز</span><span>أتمتة</span><span>صفحة هبوط</span></div></div>
+          <div class="box info">
+            <div><b>لمن؟</b> خرّيجو «مسوّق من أول يوم»، وطلاب التسويق، وأصحاب المشاريع الصغيرة.</div>
+            <div><b>الشهادة:</b> شهادة إتمام من فجوة، مع إمكانية شهادة دولية من <span class="ltr">Oxford Training College</span>.</div>
+            <div><b>ماذا تحضر؟</b> حاسوبًا محمولًا وحساب Google. النسخ المجانية من أدوات AI تكفي.</div>
+            <div><b>هدية:</b> زيارة ميدانية لشركة تعمل بالذكاء الاصطناعي بعد الدورة.</div>
+            <a class="btn btn--blue btn--wide" href="#register" data-go="ai">سجّل في هذه الدورة</a>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 5 · المدرّبون -->
+<section class="sec" id="trainers" style="padding-top:20px">
+  <div class="shell">
+    <div class="head">
+      <span class="kick rv"><span>المدرّبون</span></span>
+      <h2 class="h2 rv d1">تتعلّم ممن يعمل في السوق اليوم.</h2>
+    </div>
+    <div class="trs">
+      <div class="tr rv">
+        <div class="tr__ph"><img src="assets/khaled.jpg" alt="خالد الخزاعلة" width="480" height="480" loading="lazy"></div>
+        <div><h3>خالد الخزاعلة</h3><div class="role">شريك مؤسس · مدرّب رئيسي</div>
+          <ul><li>مدرّب مرخّص من Oxford Training College</li><li>صمّم وقدّم 5 برامج تسويقية</li><li>درّب أكثر من 500 متدرب</li></ul></div>
+      </div>
+      <div class="tr rv d1">
+        <div class="tr__ph"><img src="assets/kamal.jpg" alt="كمال البنّا" width="480" height="480" loading="lazy"></div>
+        <div><h3>كمال البنّا</h3><div class="role">شريك مؤسس · مدرّب</div>
+          <ul><li>مدير التسويق لعلامة WASL في فلسطين</li><li>مدرّب مرخّص من Oxford Training College</li><li>يدير حملات حقيقية اليوم</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · الأسئلة -->
+<section class="sec" id="faq" style="padding-top:20px">
+  <div class="shell">
+    <div class="head">
+      <span class="kick rv"><span>أسئلة شائعة</span></span>
+      <h2 class="h2 rv d1">قبل أن تسجّل</h2>
+    </div>
+    <div class="faq rv">
+      <div class="fq open"><button type="button" aria-expanded="true">هل سأخرج بمشروع حقيقي فعلًا؟<i></i></button><div class="fq__p"><div><p><b>نعم.</b> تعمل طوال الدورة على نشاط تجاري موجود، وتخرج بعمل جاهز تضيفه إلى سيرتك الذاتية وتعرضه في المقابلة.</p></div></div></div>
+      <div class="fq"><button type="button" aria-expanded="false">هل أحتاج خبرة سابقة؟<i></i></button><div class="fq__p"><div><p><b>لا.</b> دورة «مسوّق من أول يوم» تبدأ معك من الصفر، خطوة بخطوة، والمدرّب معك على الطاولة.</p></div></div></div>
+      <div class="fq"><button type="button" aria-expanded="false">هل التدريب عملي أم محاضرات؟<i></i></button><div class="fq__p"><div><p><b>عملي.</b> 70٪ من الوقت تطبيق، وكل فكرة تطبّقها في الجلسة نفسها على مشروعك.</p></div></div></div>
+      <div class="fq"><button type="button" aria-expanded="false">ما الشهادة التي سأحصل عليها؟<i></i></button><div class="fq__p"><div><p>شهادة إتمام من فجوة، مع <b>إمكانية الحصول على شهادة من Oxford Training College</b> وفق متطلبات الجهة المانحة.</p></div></div></div>
+      <div class="fq"><button type="button" aria-expanded="false">لماذا السعر 20 دينارًا فقط؟<i></i></button><div class="fq__p"><div><p>لأن هدفنا أن تكون الدورة <b>في متناول كل طالب</b>. السعر بسيط، والمحتوى كامل: 5 أيام ومشروع وعرض أمام لجنة.</p></div></div></div>
+      <div class="fq"><button type="button" aria-expanded="false">هل أستطيع التسجيل في الدورتين؟<i></i></button><div class="fq__p"><div><p><b>نعم، وننصح بذلك.</b> تبدأ بالأساس في «مسوّق من أول يوم»، ثم تضيف قوة الذكاء الاصطناعي في الدورة الثانية.</p></div></div></div>
+      <div class="fq"><button type="button" aria-expanded="false">كيف أعرف أن مقعدي تأكّد؟<i></i></button><div class="fq__p"><div><p>بعد التسجيل <b>يتواصل معك فريق فجوة على واتساب</b> لتأكيد المقعد وطريقة الدفع.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · التسجيل -->
+<section class="sec reg" id="register">
+  <div class="shell reg__grid">
+    <div>
+      <span class="kick rv"><span>احجز مقعدك</span></span>
+      <h2 class="h2 rv d1">دقيقة واحدة، ومقعدك محجوز.</h2>
+      <ol class="next rv d2">
+        <li><i>1</i><span>اختر الدورة واكتب بياناتك.</span></li>
+        <li><i>2</i><span>نتواصل معك على واتساب لتأكيد المقعد.</span></li>
+        <li><i>3</i><span>تنضم إلى مجموعة الفوج، وتبدأ.</span></li>
+      </ol>
+    </div>
+    <form class="form rv d1" id="form" novalidate>
+      <h3>نموذج التسجيل</h3>
+      <p>الحقول المطلوبة: الدورة، الاسم، رقم واتساب.</p>
+      <span class="lbl">الدورة <small style="font-weight:400;color:var(--ink3)">(يمكنك اختيار الاثنتين)</small></span>
+      <div class="pickc">
+        <label class="pc"><input type="checkbox" name="c" value="mb" checked><span class="pc__b"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#F9F8F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>مسوّق من أول يوم<small>3 – 7 يناير</small></div><em>20 د.أ</em></label>
+        <label class="pc"><input type="checkbox" name="c" value="ai"><span class="pc__b"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#F9F8F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>التسويق بالذكاء الاصطناعي<small>31 يناير – 4 فبراير</small></div><em>20 د.أ</em></label>
+      </div>
+      <div class="err" id="eC"></div>
+      <div class="fld"><label for="fn">الاسم الكامل</label><input id="fn" name="name" autocomplete="name" required></div>
+      <div class="fld"><label for="fp">رقم واتساب</label><input id="fp" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="07X XXX XXXX" required><span class="err" id="eP"></span></div>
+      <div class="fld"><label for="fu">الجامعة والتخصص <small>(اختياري)</small></label><input id="fu" name="uni" placeholder="مثال: الجامعة الهاشمية · تسويق"></div>
+      <div class="fld"><label for="fe">البريد الإلكتروني <small>(اختياري)</small></label><input id="fe" name="email" type="email" dir="ltr" autocomplete="email"></div>
+      <button class="btn btn--blue btn--wide" type="submit">ثبّت مقعدي <svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="fine" id="fine">بياناتك تصل إلى فريق فجوة فقط، ونستخدمها لتأكيد مقعدك.</p>
+      <div class="done" id="done" role="status">
+        <svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="38" fill="none" stroke="#00078D" stroke-width="4"/><path d="M26 43l11 11 21-23" fill="none" stroke="#00078D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>تم استلام طلبك.</h3>
+        <p>سيتواصل معك فريق فجوة على واتساب خلال وقت قصير لتأكيد مقعدك.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- 8 · الختام -->
+<section class="sec" style="padding-bottom:28px">
+  <div class="shell">
+    <div class="final rv">
+      <div class="dotline"><i></i><b></b></div>
+      <h2>المقاعد محدودة. ابدأ مشروعك الأول هذا الشهر.</h2>
+      <p>5 أيام، مشروع حقيقي، و20 دينارًا فقط.</p>
+      <a class="btn btn--light" href="#register">سجّل الآن</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="shell foot">
+    <img src="assets/logo-blue.png" alt="فجوة · Marketing Gap" width="320" height="164">
+    <span>فجوة · مدرسة السوق — نسدّ الفجوة بين المعرفة والسوق.</span>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <div><b id="dockT">مسوّق من أول يوم</b>20 دينارًا · 3–7 يناير</div>
+  <a class="btn btn--light" href="#register">سجّل</a>
+</div>
+
+<script>
+/* ============ الإعدادات ============
+   الإرسال يذهب مباشرة إلى Google Form الحالي (نفس الردود ونفس الشيت).
+   SEND=false في نسخة التصوّر حتى لا تصل ردود تجريبية. */
+const SEND = true;
+const FORM_POST = "https://docs.google.com/forms/d/e/1FAIpQLSe3IUwB8RAgOn5Mna9fnsS9rsAWcc2G55TvQGW6ZxpjqrJ2Sg/formResponse";
+const F = { course:"entry.412951401", name:"entry.220306855", phone:"entry.905508221", email:"entry.812026286", uni:"entry.748243863" };
+/* نص الخيار يجب أن يطابق خيارات النموذج حرفيًا */
+const OPT = { mb:"دورة التسويق المتكاملة (3–7 يناير)", ai:"AI Marketing (31 يناير – 4 فبراير)" };
+
+/* ---------- عنوان البطل: ظهور كلمة كلمة ---------- */
+(function(){
+  const h=document.getElementById("h1"); let i=0;
+  const wrap=n=>{ n.textContent.split(/(\s+)/).forEach(p=>{ if(!p.trim()){n.parentNode.insertBefore(document.createTextNode(p),n);return;} const s=document.createElement("span"); s.className="w"; s.textContent=p; s.style.animationDelay=(.15+i++*.09)+"s"; n.parentNode.insertBefore(s,n); }); n.remove(); };
+  [...h.childNodes].forEach(n=>{ if(n.nodeType===3) wrap(n); else if(n.tagName==="MARK"){ [...n.childNodes].forEach(c=>c.nodeType===3&&wrap(c)); } });
+})();
+/* شريط المهارات: نكرر المحتوى ليدور بلا انقطاع */
+const mq=document.getElementById("marq"); mq.innerHTML+=mq.innerHTML;
+
+/* ---------- اختبر فجوتك ---------- */
+const qs=[...document.querySelectorAll(".q")], meter=[...document.querySelectorAll("#meter i")], resIn=document.getElementById("resIn");
+let rec="mb";
+function renderRes(anim){
+  const ans=qs.map(q=>q.dataset.a);
+  const answered=ans.filter(Boolean).length;
+  const gaps=qs.filter(q=>q.dataset.a==="n");
+  meter.forEach((m,i)=>m.classList.toggle("on", i<gaps.length));
+  const mb=gaps.filter(q=>q.dataset.c==="mb").length, ai=gaps.filter(q=>q.dataset.c==="ai").length;
+  let h,p,cta,go;
+  if(!answered){ h="أجب عن الأسئلة لتعرف فجوتك"; p="خمسة أسئلة فقط، ثم نقترح عليك الدورة المناسبة."; cta="اكتشف الدورتين"; go="mb"; }
+  else if(!gaps.length){ h=answered<5?"حتى الآن، لا فجوة.":"ممتاز. أنت جاهز للمستوى التالي."; p="ثبّت مهارتك بمشروع حقيقي تعرضه، وأضف الذكاء الاصطناعي إلى أدواتك."; cta="شاهد دورة الذكاء الاصطناعي"; go="ai"; }
+  else{
+    h=`فجوتك: ${gaps.length} من 5`;
+    if(mb&&ai){ p="الدورتان معًا تسدّان فجوتك كاملة: الأساس أولًا، ثم الذكاء الاصطناعي."; cta="سجّل في الدورتين"; go="both"; }
+    else if(mb){ p="دورة «مسوّق من أول يوم» تسدّ هذه الفجوة في 5 أيام."; cta="شاهد الدورة"; go="mb"; }
+    else { p="دورة «التسويق بالذكاء الاصطناعي» تسدّ هذه الفجوة في 5 أيام."; cta="شاهد الدورة"; go="ai"; }
+  }
+  rec=go;
+  const draw=()=>{ resIn.innerHTML=`<h3>${h}</h3><p>${p}</p><a class="btn btn--light btn--wide" href="${go==="both"?"#register":"#courses"}" data-go="${go}">${cta}</a>`; resIn.classList.remove("swap"); };
+  if(anim){ resIn.classList.add("swap"); setTimeout(draw,200); } else draw();
+}
+qs.forEach(q=>q.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+  q.dataset.a=b.classList.contains("n")?"n":"y";
+  q.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b));
+  q.classList.toggle("no", q.dataset.a==="n");
+  renderRes(true);
+})));
+renderRes(false);
+
+/* ---------- تبويبات الدورات ---------- */
+const tabs=[...document.querySelectorAll(".tab")], ind=document.getElementById("ind");
+function moveInd(){ const t=tabs.find(x=>x.getAttribute("aria-selected")==="true"); ind.style.width=t.offsetWidth+"px"; ind.style.left=t.offsetLeft+"px"; }
+function showCourse(c){
+  tabs.forEach(t=>t.setAttribute("aria-selected", t.dataset.c===c));
+  document.querySelectorAll(".course").forEach(el=>el.classList.toggle("on", el.id==="c-"+c));
+  moveInd(); document.querySelectorAll(".course.on [data-learn]").forEach(l=>{l.classList.remove("in"); requestAnimationFrame(()=>requestAnimationFrame(()=>l.classList.add("in")));});
+  onScroll();
+}
+tabs.forEach(t=>t.addEventListener("click",()=>showCourse(t.dataset.c)));
+addEventListener("load",moveInd); addEventListener("resize",moveInd);
+
+/* ---------- نقل اختيار الدورة إلى النموذج والشريط ---------- */
+const dockT=document.getElementById("dockT"), dockS=dockT.nextSibling;
+const NAME={mb:["مسوّق من أول يوم","20 دينارًا · 3–7 يناير"],ai:["التسويق بالذكاء الاصطناعي","20 دينارًا · 31 يناير"],both:["الدورتان معًا","يناير · مسار كامل"]};
+function setPick(k){
+  document.querySelectorAll('.pc input').forEach(i=>i.checked = k==="both" || i.value===k);
+  dockT.textContent=NAME[k][0]; dockS.textContent=NAME[k][1];
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-go]"); if(!a) return;
+  const k=a.dataset.go; setPick(k);
+  if(a.getAttribute("href")==="#courses" && k!=="both") showCourse(k);
+});
+
+/* ---------- الإرسال إلى Google Form ---------- */
+const form=document.getElementById("form");
+form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const picked=[...form.querySelectorAll('.pc input:checked')].map(i=>i.value);
+  const fN=document.getElementById('fn'), fP=document.getElementById('fp'), fU=document.getElementById('fu'), fE=document.getElementById('fe');
+  const name=fN.value.trim(), phone=fP.value.trim();
+  const eC=document.getElementById("eC"), eP=document.getElementById("eP");
+  eC.textContent = picked.length?"":"اختر دورة واحدة على الأقل.";
+  const okPhone=/^[+0-9\s-]{9,15}$/.test(phone);
+  eP.textContent = okPhone?"":"اكتب رقم واتساب صحيحًا.";
+  fN.setAttribute("aria-invalid", !name); fP.setAttribute("aria-invalid", !okPhone);
+  if(!picked.length||!name||!okPhone) return;
+  if(SEND){
+    const fd=new FormData();
+    picked.forEach(k=>fd.append(F.course, OPT[k]));
+    fd.append(F.name,name); fd.append(F.phone,phone);
+    fd.append(F.uni,fU.value.trim()); fd.append(F.email,fE.value.trim());
+    try{ await fetch(FORM_POST,{method:"POST",mode:"no-cors",body:fd}); }catch(err){}
+    /* Meta Pixel عند التفعيل: fbq('track','Lead'); */
+  }
+  document.getElementById("done").classList.add("show");
+});
+
+/* ---------- الأسئلة ---------- */
+document.querySelectorAll(".fq button").forEach(b=>b.addEventListener("click",()=>{ const o=b.parentElement.classList.toggle("open"); b.setAttribute("aria-expanded",o); }));
+
+/* ---------- الظهور عند التمرير ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{rootMargin:"0px 0px -10% 0px"});
+document.querySelectorAll(".rv,[data-learn]").forEach(el=>io.observe(el));
+
+/* ---------- التمرير: الهيدر، شريط التقدّم، الخط الزمني، شريط الحجز ---------- */
+const top_=document.getElementById("top"), prog=document.getElementById("prog"), dock=document.getElementById("dock"), reg=document.getElementById("register"), hero=document.getElementById("hero");
+function onScroll(){
+  const y=scrollY, H=document.documentElement.scrollHeight-innerHeight;
+  top_.classList.toggle("on", y>hero.offsetHeight-70);
+  prog.style.width=(H>0?y/H*100:0)+"%";
+  const r=reg.getBoundingClientRect();
+  dock.classList.toggle("show", y>innerHeight*.7 && !(r.top<innerHeight*.85 && r.bottom>0));
+  document.querySelectorAll(".course.on [data-tl]").forEach(tl=>{
+    const b=tl.getBoundingClientRect(), mid=innerHeight*.62, len=b.height-62;
+    const p=Math.max(0,Math.min(1,(mid-b.top-22)/len));
+    tl.querySelector(".tl__fill").style.height=(p*len)+"px";
+    tl.querySelectorAll(".dy").forEach(d=>d.classList.toggle("lit", d.getBoundingClientRect().top+22<mid));
+  });
+}
+addEventListener("scroll",onScroll,{passive:true}); addEventListener("resize",onScroll); onScroll();
+
+</script>
+</body>
+</html>
