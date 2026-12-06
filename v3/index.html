@@ -292,6 +292,15 @@ section{padding:72px 0}
 footer a{display:inline-flex;align-items:center;gap:8px;color:#fff}
 footer a svg{width:18px;height:18px}
 
+/* partner badge */
+.partner{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--blue-line);border-radius:18px;padding:8px 16px 8px 10px;box-shadow:0 10px 26px -20px rgba(0,7,141,.5)}
+.partner .ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.partner .ic svg{width:21px;height:21px}
+.partner small{display:block;font-size:11.5px;color:var(--mute);line-height:1.3}
+.partner b{font-size:14.5px;font-weight:600;line-height:1.4}
+.trust .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-inline-end:7px;vertical-align:middle;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+
 footer{background:var(--blue);color:rgba(255,255,255,.7);font-size:13.5px;padding:0 0 110px}
 footer .wrap{border-top:1px solid rgba(255,255,255,.15);padding-top:26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 footer img{height:28px;width:auto}
@@ -360,16 +369,16 @@ footer img{height:28px;width:auto}
 <section class="hero">
   <div class="wrap grid">
     <div>
-      <span class="pill"><i></i>التسجيل مفتوح · دورات يناير 2027</span>
+      <div class="partner"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span><span><small>بالتعاون مع</small><b>قسم التسويق · الجامعة الهاشمية</b></span></div>
       <h1 id="h1">لا تدخل أول مقابلة عمل بيدين <span class="mark">فارغتين.<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 8 C 50 2, 120 2, 198 7"/></svg></span></h1>
-      <p class="sub">دورتان تطبيقيتان، كل واحدة <b>5 أيام</b>. تخرج من كل دورة <b>بمشروع حقيقي</b> تضيفه إلى سيرتك الذاتية.</p>
+      <p class="sub">دورتان تطبيقيتان <b>داخل الجامعة الهاشمية</b>، كل واحدة <b>5 أيام</b>. تخرج من كل دورة <b>بمشروع حقيقي</b> تضيفه إلى سيرتك الذاتية.</p>
       <div class="ctas">
         <a href="#register" class="btn btn-blue">احجز مقعدك الآن
           <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
         <a href="#quiz" class="btn btn-line">اختبر فجوتك في 30 ثانية</a>
       </div>
       <div class="trust"><span>إمكانية 3 شهادات:</span><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>الجامعة الهاشمية</span><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg><span class="lat">Oxford</span></span><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>فجوة</span>
-        <small>20 دينارًا للدورة · مقاعد محدودة لكل فوج</small></div>
+        <small><i class="live"></i>التسجيل مفتوح · 20 دينارًا للدورة · مقاعد محدودة</small></div>
     </div>
 
     <div class="picks">
@@ -439,7 +448,7 @@ footer img{height:28px;width:auto}
               <div class="p"><small>السعر</small><strong>20 دينارًا</strong></div>
               <div><small>الموعد</small><strong>3 – 7 يناير</strong></div>
               <div><small>المدة</small><strong>5 أيام</strong></div>
-              <div><small>النوع</small><strong>حضوري · فِرق صغيرة</strong></div>
+              <div><small>المكان</small><strong>الجامعة الهاشمية</strong></div>
             </div>
           </div>
           <h4 class="sub-h">بعد الدورة ستستطيع أن</h4>
@@ -483,7 +492,7 @@ footer img{height:28px;width:auto}
               <div class="p"><small>السعر</small><strong>20 دينارًا</strong></div>
               <div><small>الموعد</small><strong>31 يناير – 4 فبراير</strong></div>
               <div><small>المدة</small><strong>5 أيام · 20 ساعة</strong></div>
-              <div><small>النوع</small><strong>حضوري · عمل فردي</strong></div>
+              <div><small>المكان</small><strong>الجامعة الهاشمية</strong></div>
             </div>
           </div>
           <h4 class="sub-h">بعد الدورة ستستطيع أن</h4>
@@ -566,6 +575,7 @@ footer img{height:28px;width:auto}
     <h2 class="h2 rv">أسئلة يسألها الطلاب.</h2>
     <div class="faq">
       <details open><summary>هل سأخرج بمشروع حقيقي فعلًا؟<i></i></summary><p class="a"><b>نعم.</b> تعمل طوال الدورة على نشاط تجاري موجود، وتخرج بعمل جاهز تعرضه في المقابلة.</p></details>
+      <details><summary>أين تُعقد الدورة؟<i></i></summary><p class="a"><b>داخل الجامعة الهاشمية،</b> بالتعاون مع قسم التسويق. تتعلّم في مكان تعرفه، مع زملاء من تخصصك.</p></details>
       <details><summary>هل أحتاج خبرة سابقة؟<i></i></summary><p class="a"><b>لا.</b> الدورة الأولى تبدأ معك من الصفر، والمدرّب معك على الطاولة.</p></details>
       <details><summary>هل سأرى بيئة عمل حقيقية؟<i></i></summary><p class="a"><b>نعم.</b> دورة الذكاء الاصطناعي تُختم بزيارة ميدانية لشركة في سوق العمل، بالتنسيق مع الجامعة الهاشمية.</p></details>
       <details><summary>ما الشهادات التي سأحصل عليها؟<i></i></summary><p class="a">يمكنك الحصول على <b>3 شهادات</b>: من الجامعة الهاشمية، ومن <span class="lat">Oxford Training College</span> البريطانية، ومن فجوة.</p></details>
