@@ -604,14 +604,9 @@ footer img{height:28px;width:auto}
         <label class="lbl" for="fn">الاسم الكامل</label>
         <input class="inp" id="fn" autocomplete="name">
         <p class="err" id="e-n">اكتب اسمك الكامل.</p>
-        <div class="two">
-          <div><label class="lbl" for="fp">رقم واتساب</label>
-          <input class="inp" id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX" dir="ltr" style="text-align:right">
-          <p class="err" id="e-p">اكتب رقمًا صحيحًا.</p></div>
-          <div><label class="lbl" for="fe">البريد الإلكتروني</label>
-          <input class="inp" id="fe" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right">
-          <p class="err" id="e-e">اكتب بريدًا صحيحًا.</p></div>
-        </div>
+        <label class="lbl" for="fp">رقم واتساب</label>
+        <input class="inp" id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX" dir="ltr" style="text-align:right">
+        <p class="err" id="e-p">اكتب رقمًا صحيحًا.</p>
         <span class="lbl">وضعك الحالي</span>
         <div class="chips-r" id="fs" role="radiogroup">
           <button type="button" data-v="طالب جامعي">طالب جامعي</button><button type="button" data-v="خريج">خريج</button><button type="button" data-v="موظف">موظف</button><button type="button" data-v="صاحب مشروع">صاحب مشروع</button>
@@ -625,6 +620,9 @@ footer img{height:28px;width:auto}
         <label class="lbl" for="fh">كيف سمعت عن فجوة؟</label>
         <select class="inp" id="fh"><option value="">اختر…</option><option>إنستغرام</option><option>فيسبوك</option><option>إعلان</option><option>صديق أو زميل</option><option>الجامعة</option><option>بوث التسويق</option><option value="__other__">غير ذلك</option></select>
         <p class="err" id="e-h">اختر من القائمة.</p>
+        <label class="lbl" for="fe">البريد الإلكتروني <small>(اختياري)</small></label>
+        <input class="inp" id="fe" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right">
+        <p class="err" id="e-e">اكتب بريدًا صحيحًا، أو اتركه فارغًا.</p>
         <label class="policy" id="fpl"><input type="checkbox" id="fpc"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>أوافق على <b>سياسة الحضور</b>: الغياب أكثر من يوم في الدورة يُسقط أهلية شهادتها، ويمكنك إكمال الدورة.</span></label>
         <p class="err" id="e-pl">الموافقة على سياسة الحضور مطلوبة.</p>
         <button class="btn btn-blue" type="submit">ثبّت مقعدي
@@ -750,7 +748,7 @@ function sendToGoogle(v){
     const f=document.createElement('form');
     f.method='POST'; f.action=FORM_POST; f.target='gf-sink'; f.acceptCharset='UTF-8'; f.style.display='none';
     const add=(k,val)=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=val;f.appendChild(i)};
-    add(F.name,v.name); add(F.phone,v.phone); add(F.email,v.email);
+    add(F.name,v.name); add(F.phone,v.phone); if(v.email) add(F.email,v.email);
     add(F.status,v.status); add(F.major,v.major); if(v.where) add(F.where,v.where);
     if(v.heard==='__other__'){ add(F.heard,'__other_option__'); add(F.heard+'.other_option_response','غير ذلك'); } else add(F.heard,v.heard);
     add(F.policy,POLICY);
@@ -791,7 +789,7 @@ form.addEventListener('submit',async e=>{
     ['e-c',null,!v.courses.length],
     ['e-n','fn',v.name.length<3],
     ['e-p','fp',!/^\+?\d{9,14}$/.test(v.phone)],
-    ['e-e','fe',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)],
+    ['e-e','fe',!!v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)],
     ['e-s',null,!v.status],
     ['e-m','fm',v.major.length<2],
     ['e-h','fh',!v.heard],
