@@ -334,6 +334,20 @@ footer a svg{width:18px;height:18px}
   .bring{text-align:start}
 }
 
+.two{display:grid;gap:0 12px}
+.chips-r{display:flex;flex-wrap:wrap;gap:8px}
+.chips-r button{height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:#fff;font-size:14.5px;font-weight:500;transition:all .2s}
+.chips-r button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+select.inp{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300078D' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat left 16px center/18px}
+.policy{display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding:14px;border-radius:16px;background:var(--blue-soft);font-size:13.5px;line-height:1.65;color:var(--text);cursor:pointer}
+.policy input{position:absolute;opacity:0;pointer-events:none}
+.policy .box{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid rgba(0,0,0,.3);background:#fff;display:grid;place-items:center;margin-top:1px;transition:all .2s}
+.policy .box svg{width:14px;height:14px;color:#fff;opacity:0}
+.policy.on .box{background:var(--blue);border-color:var(--blue)}
+.policy.on .box svg{opacity:1}
+.policy b{color:var(--ink);font-weight:600}
+@media (min-width:860px){.two{grid-template-columns:1fr 1fr}}
+
 footer{background:var(--blue);color:rgba(255,255,255,.7);font-size:13.5px;padding:0 0 110px}
 footer .wrap{border-top:1px solid rgba(255,255,255,.15);padding-top:26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 footer img{height:28px;width:auto}
@@ -474,7 +488,7 @@ footer img{height:28px;width:auto}
           <div class="c-top"><span class="lat">Marketing Bootcamp</span><span class="c-price">20 دينارًا</span></div>
           <h3>مسوّق من أول يوم</h3>
           <p class="promise">من صفر خبرة إلى <b>حملة Meta حقيقية</b> بنيتها بيدك.</p>
-          <ul class="meta"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>3 – 7 يناير</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 أيام</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>الجامعة الهاشمية</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>بدون خبرة سابقة</li></ul>
+          <ul class="meta"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>3 – 7 يناير</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 أيام · 20 ساعة</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>الجامعة الهاشمية</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>بدون خبرة سابقة</li></ul>
           <h4 class="o-h">تخرج من الدورة وأنت قادر أن:</h4>
           <ul class="outs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تبني حملة Meta كاملة بنفسك</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تحسب ميزانية الإعلان من الهدف</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تختار الجمهور الصحيح لأي مشروع</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تعرض مشروعًا حقيقيًا في مقابلتك</span></li></ul>
           <a href="#register" class="btn btn-blue cta-d" data-pick="mb">سجّل في هذه الدورة <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
@@ -581,7 +595,7 @@ footer img{height:28px;width:auto}
     <div class="form">
       <form id="f" novalidate>
         <h3>نموذج التسجيل</h3>
-        <p class="req">المطلوب: الدورة، الاسم، رقم واتساب.</p>
+        <p class="req">كل الحقول مطلوبة إلا ما كُتب بجانبه «اختياري».</p>
         <span class="lbl">الدورة <small>(يمكنك اختيار الاثنتين)</small></span>
         <label class="opt" data-k="mb"><input type="checkbox" value="mb"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t">مسوّق من أول يوم<small>3 – 7 يناير</small></span><span class="pr">20 د.أ</span></label>
         <label class="opt" data-k="ai"><input type="checkbox" value="ai"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t">التسويق بالذكاء الاصطناعي<small>31 يناير – 4 فبراير</small></span><span class="pr">20 د.أ</span></label>
@@ -589,14 +603,30 @@ footer img{height:28px;width:auto}
         <p class="err" id="e-c">اختر دورة واحدة على الأقل.</p>
         <label class="lbl" for="fn">الاسم الكامل</label>
         <input class="inp" id="fn" autocomplete="name">
-        <p class="err" id="e-n">اكتب اسمك.</p>
-        <label class="lbl" for="fp">رقم واتساب</label>
-        <input class="inp" id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX" dir="ltr" style="text-align:right">
-        <p class="err" id="e-p">اكتب رقمًا صحيحًا.</p>
-        <label class="lbl" for="fu">الجامعة والتخصص <small>(اختياري)</small></label>
-        <input class="inp" id="fu">
-        <label class="lbl" for="fe">البريد الإلكتروني <small>(اختياري)</small></label>
-        <input class="inp" id="fe" type="email" autocomplete="email" dir="ltr" style="text-align:right">
+        <p class="err" id="e-n">اكتب اسمك الكامل.</p>
+        <div class="two">
+          <div><label class="lbl" for="fp">رقم واتساب</label>
+          <input class="inp" id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX" dir="ltr" style="text-align:right">
+          <p class="err" id="e-p">اكتب رقمًا صحيحًا.</p></div>
+          <div><label class="lbl" for="fe">البريد الإلكتروني</label>
+          <input class="inp" id="fe" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right">
+          <p class="err" id="e-e">اكتب بريدًا صحيحًا.</p></div>
+        </div>
+        <span class="lbl">وضعك الحالي</span>
+        <div class="chips-r" id="fs" role="radiogroup">
+          <button type="button" data-v="طالب جامعي">طالب جامعي</button><button type="button" data-v="خريج">خريج</button><button type="button" data-v="موظف">موظف</button><button type="button" data-v="صاحب مشروع">صاحب مشروع</button>
+        </div>
+        <p class="err" id="e-s">اختر وضعك الحالي.</p>
+        <label class="lbl" for="fm">تخصصك أو مجال عملك</label>
+        <input class="inp" id="fm" placeholder="مثال: تسويق رقمي">
+        <p class="err" id="e-m">اكتب تخصصك أو مجال عملك.</p>
+        <label class="lbl" for="fw">أين تدرس أو تعمل؟ <small>(اختياري)</small></label>
+        <input class="inp" id="fw" placeholder="مثال: الجامعة الهاشمية">
+        <label class="lbl" for="fh">كيف سمعت عن فجوة؟</label>
+        <select class="inp" id="fh"><option value="">اختر…</option><option>إنستغرام</option><option>فيسبوك</option><option>إعلان</option><option>صديق أو زميل</option><option>الجامعة</option><option>بوث التسويق</option><option value="__other__">غير ذلك</option></select>
+        <p class="err" id="e-h">اختر من القائمة.</p>
+        <label class="policy" id="fpl"><input type="checkbox" id="fpc"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>أوافق على <b>سياسة الحضور</b>: الغياب أكثر من يوم في الدورة يُسقط أهلية شهادتها، ويمكنك إكمال الدورة.</span></label>
+        <p class="err" id="e-pl">الموافقة على سياسة الحضور مطلوبة.</p>
         <button class="btn btn-blue" type="submit">ثبّت مقعدي
           <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <p class="fine">بياناتك تصل إلى فريق فجوة فقط، ونستخدمها لتأكيد مقعدك.</p>
@@ -627,9 +657,10 @@ footer img{height:28px;width:auto}
 
 <script>
 const SEND = true;
-const FORM_POST = "https://docs.google.com/forms/d/e/1FAIpQLSe3IUwB8RAgOn5Mna9fnsS9rsAWcc2G55TvQGW6ZxpjqrJ2Sg/formResponse";
-const F = { course:"entry.412951401", name:"entry.220306855", phone:"entry.905508221", email:"entry.812026286", uni:"entry.748243863" };
-const OPT = { mb:"دورة التسويق المتكاملة (3–7 يناير)", ai:"AI Marketing (31 يناير – 4 فبراير)" };
+const FORM_POST = "https://docs.google.com/forms/d/e/1FAIpQLSdwI71CHrNtZaGncxmqaftXt12ANkFbVVwbsJaV0YmL9J2zYQ/formResponse";
+const F = { name:"entry.516413201", phone:"entry.1966517598", email:"entry.1105297525", status:"entry.1153574877", major:"entry.655588863", where:"entry.1351761100", heard:"entry.1153114748", policy:"entry.45462845", course:"entry.1714458673" };
+const POLICY = "أقرّ بأنني اطّلعت على سياسة الحضور وأوافق عليها.";
+const OPT = { mb:"دورة التسويق المتكاملة — 20 دينارًا أردنيًا", ai:"AI Marketing — دينارًا أردنيًا 20" };
 
 // header border
 const hdr=document.getElementById('hdr');
@@ -712,17 +743,18 @@ qs.addEventListener('click',e=>{
 
 
 // Send to Google Forms with a real (hidden) form post: works in every browser, no CORS/blocking issues.
-function sendToGoogle(courses,name,phone,email,uni){
+function sendToGoogle(v){
   return new Promise(res=>{
     let ifr=document.getElementById('gf-sink');
     if(!ifr){ifr=document.createElement('iframe');ifr.name='gf-sink';ifr.id='gf-sink';ifr.title='gf';ifr.style.cssText='position:absolute;width:0;height:0;border:0;visibility:hidden';document.body.appendChild(ifr);}
     const f=document.createElement('form');
     f.method='POST'; f.action=FORM_POST; f.target='gf-sink'; f.acceptCharset='UTF-8'; f.style.display='none';
-    const add=(k,v)=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)};
-    courses.forEach(c=>add(F.course,OPT[c]));
-    add(F.name,name); add(F.phone,phone);
-    if(email) add(F.email,email);
-    if(uni) add(F.uni,uni);
+    const add=(k,val)=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=val;f.appendChild(i)};
+    add(F.name,v.name); add(F.phone,v.phone); add(F.email,v.email);
+    add(F.status,v.status); add(F.major,v.major); if(v.where) add(F.where,v.where);
+    if(v.heard==='__other__'){ add(F.heard,'__other_option__'); add(F.heard+'.other_option_response','غير ذلك'); } else add(F.heard,v.heard);
+    add(F.policy,POLICY);
+    v.courses.forEach(c=>add(F.course,OPT[c]));
     add('fvv','1'); add('pageHistory','0');
     document.body.appendChild(f);
     let done=false; const fin=()=>{ if(done) return; done=true; setTimeout(()=>f.remove(),500); res(); };
@@ -741,21 +773,39 @@ document.addEventListener('click',e=>{
   const p=a.dataset.pick;
   if(p==='both'){choose('mb',true);choose('ai',true)} else choose(p,true);
 });
+// status chips + policy
+let status='';
+document.getElementById('fs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;status=b.dataset.v;document.querySelectorAll('#fs button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('e-s').classList.remove('show')});
+document.getElementById('fpc').addEventListener('change',e=>{document.getElementById('fpl').classList.toggle('on',e.target.checked);if(e.target.checked)document.getElementById('e-pl').classList.remove('show')});
+
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   const $=id=>document.getElementById(id);
-  const courses=opts.filter(o=>o.querySelector('input').checked).map(o=>o.dataset.k);
-  const name=$('fn').value.trim(), phone=$('fp').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s\-()]/g,'');
-  let ok=true;
-  $('e-c').classList.toggle('show',!courses.length); if(!courses.length) ok=false;
-  const nb=name.length<3; $('e-n').classList.toggle('show',nb); $('fn').classList.toggle('bad',nb); if(nb) ok=false;
-  const pb=!/^\+?\d{9,14}$/.test(phone); $('e-p').classList.toggle('show',pb); $('fp').classList.toggle('bad',pb); if(pb) ok=false;
-  if(!ok) return;
+  const v={
+    courses:opts.filter(o=>o.querySelector('input').checked).map(o=>o.dataset.k),
+    name:$('fn').value.trim(),
+    phone:$('fp').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s\-()]/g,''),
+    email:$('fe').value.trim(), status, major:$('fm').value.trim(), where:$('fw').value.trim(), heard:$('fh').value
+  };
+  const checks=[
+    ['e-c',null,!v.courses.length],
+    ['e-n','fn',v.name.length<3],
+    ['e-p','fp',!/^\+?\d{9,14}$/.test(v.phone)],
+    ['e-e','fe',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)],
+    ['e-s',null,!v.status],
+    ['e-m','fm',v.major.length<2],
+    ['e-h','fh',!v.heard],
+    ['e-pl',null,!$('fpc').checked]
+  ];
+  let first=null;
+  checks.forEach(([er,inp,bad])=>{$(er).classList.toggle('show',bad); if(inp) $(inp).classList.toggle('bad',bad); if(bad&&!first) first=$(er);});
+  if(first){ first.scrollIntoView({behavior:'smooth',block:'center'}); return; }
   if(SEND){
     const btn=form.querySelector('button[type=submit]'); btn.disabled=true; btn.style.opacity=.7;
-    await sendToGoogle(courses,name,phone,$('fe').value.trim(),$('fu').value.trim());
+    await sendToGoogle(v);
   }
   form.style.display='none'; document.getElementById('done').classList.add('show');
+  document.getElementById('done').scrollIntoView({behavior:'smooth',block:'center'});
 });
 onScroll();
 </script>
