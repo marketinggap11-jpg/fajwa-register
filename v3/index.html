@@ -66,7 +66,8 @@ section{padding:72px 0}
 .hero h1.go .mark path{stroke-dashoffset:0}
 .hero .sub{color:var(--text);font-size:17px;max-width:520px}
 .hero .sub b{color:var(--ink);font-weight:600}
-.ctas{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.ctas{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin-top:28px}
+.sec-link{text-align:center;font-size:14.5px;font-weight:500;color:var(--blue);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
 .note{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13.5px;margin-top:16px}
 .note svg{width:16px;height:16px;flex:none}
 
@@ -167,7 +168,7 @@ section{padding:72px 0}
 .trs{display:grid;gap:16px;margin-top:30px}
 .tr{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 20px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
 .ph{flex:none;width:96px;height:96px;border-radius:50%;background:var(--blue);overflow:hidden;position:relative}
-.ph img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:center top;transform:scale(1.18);transform-origin:50% 22%}
 .tr h3{font-size:18px;font-weight:600}
 .tr .role{font-size:13.5px;color:var(--blue);font-weight:500}
 .tr ul{list-style:none;margin-top:8px;display:grid;gap:3px}
@@ -301,6 +302,38 @@ footer a svg{width:18px;height:18px}
 .trust .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-inline-end:7px;vertical-align:middle;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.25}}
 
+/* course panel (clean) */
+.ccard{background:#fff;border:1px solid var(--line);border-radius:28px;padding:24px 20px}
+.c-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.c-price{color:var(--blue);font-weight:700;font-size:17px}
+.ccard h3{font-size:24px;font-weight:600;margin:4px 0 6px;line-height:1.4}
+.ccard .promise{color:var(--text);font-size:15.5px}
+.ccard .promise b{color:var(--blue);font-weight:600}
+.meta{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:18px 0 4px;padding:16px 0;border-block:1px solid var(--line)}
+.meta li{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.4}
+.meta svg{flex:none;width:18px;height:18px;color:var(--blue)}
+.o-h{font-size:15.5px;font-weight:600;margin:18px 0 10px}
+.ccard .outs{list-style:none;display:grid;gap:9px}
+.ccard .outs li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.55}
+.ccard .outs svg{flex:none;width:20px;height:20px;padding:3px;border-radius:50%;background:var(--blue);color:#fff;margin-top:1px}
+.cdays{margin-top:30px}
+.cdays .o-h{margin-top:0;margin-bottom:16px}
+.day h4{font-size:16px}
+.day{padding-bottom:22px}
+.cta-d{display:none}
+.panel .btn{width:100%;margin-top:22px}
+.bring{font-size:13.5px;color:var(--mute);margin-top:12px;text-align:center}
+.bring b{color:var(--text);font-weight:500}
+@media (min-width:860px){
+  .panel .cols{grid-template-columns:.95fr 1.05fr;gap:52px}
+  .ccard{position:sticky;top:88px;padding:30px 28px}
+  .cta-d{display:flex}
+  .ccard .outs{grid-template-columns:1fr}
+  .cta-m{display:none}
+  .cdays{margin-top:6px}
+  .bring{text-align:start}
+}
+
 footer{background:var(--blue);color:rgba(255,255,255,.7);font-size:13.5px;padding:0 0 110px}
 footer .wrap{border-top:1px solid rgba(255,255,255,.15);padding-top:26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 footer img{height:28px;width:auto}
@@ -319,7 +352,7 @@ footer img{height:28px;width:auto}
   .hero{padding:64px 0 96px}
   .hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
   .picks{margin-top:0}
-  .ctas{flex-direction:row}
+  .ctas{flex-direction:row;align-items:center;gap:24px}
   .gap{top:40px;inset-inline-end:40px}
   .quiz{padding:44px 44px 38px}
   .qs{grid-template-columns:1fr 1fr}
@@ -375,7 +408,7 @@ footer img{height:28px;width:auto}
       <div class="ctas">
         <a href="#register" class="btn btn-blue">احجز مقعدك الآن
           <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
-        <a href="#quiz" class="btn btn-line">اختبر فجوتك في 30 ثانية</a>
+        <a href="#quiz" class="sec-link">أو اختبر فجوتك أولًا · 30 ثانية</a>
       </div>
       <div class="trust"><span>إمكانية 3 شهادات:</span><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>الجامعة الهاشمية</span><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg><span class="lat">Oxford</span></span><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>فجوة</span>
         <small><i class="live"></i>التسجيل مفتوح · 20 دينارًا للدورة · مقاعد محدودة</small></div>
@@ -391,7 +424,7 @@ footer img{height:28px;width:auto}
       <a href="#courses" class="pick rv" data-tab="1" style="transition-delay:.08s">
         <div class="top"><span class="tag">الدورة الثانية</span><span>31 يناير – 4 فبراير</span></div>
         <h3>التسويق بالذكاء الاصطناعي</h3>
-        <p>محتوى وصور وريلز وصفحة هبوط، كلها بالـAI.</p>
+        <p>محتوى وريلز وموقع إلكتروني كامل، بالـAI وبدون كود.</p>
         <div class="bot"><span class="price">20 دينارًا</span><span class="go">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
       </a>
     </div>
@@ -416,8 +449,8 @@ footer img{height:28px;width:auto}
         <li data-c="mb"><span>تطلق حملة إعلانية كاملة على Meta؟</span><div class="yn"><button data-v="y">نعم</button><button data-v="n">لا</button></div></li>
         <li data-c="mb"><span>تحسب ميزانية الإعلان من هدف المبيعات؟</span><div class="yn"><button data-v="y">نعم</button><button data-v="n">لا</button></div></li>
         <li data-c="mb"><span>تحدّد الجمهور المناسب لأي مشروع؟</span><div class="yn"><button data-v="y">نعم</button><button data-v="n">لا</button></div></li>
-        <li data-c="ai"><span>تصنع محتوى جاهزًا للنشر بالذكاء الاصطناعي؟</span><div class="yn"><button data-v="y">نعم</button><button data-v="n">لا</button></div></li>
-        <li data-c="ai"><span>تبني صفحة هبوط لمنتج دون كود؟</span><div class="yn"><button data-v="y">نعم</button><button data-v="n">لا</button></div></li>
+        <li data-c="ai"><span>تستخدم الذكاء الاصطناعي وتطلع منه نتائج أفضل من غيرك؟</span><div class="yn"><button data-v="y">نعم</button><button data-v="n">لا</button></div></li>
+        <li data-c="ai"><span>تبني موقعًا إلكترونيًا كاملًا لوحدك، بدون كود؟</span><div class="yn"><button data-v="y">نعم</button><button data-v="n">لا</button></div></li>
       </ul>
       <div class="result" id="result"></div>
     </div>
@@ -428,99 +461,51 @@ footer img{height:28px;width:auto}
 <section id="courses" style="padding-top:24px">
   <div class="wrap">
     <span class="eyebrow">الدورات</span>
-    <h2 class="h2 rv">اختر دورتك، وشاهد ما ستتقنه.</h2>
-    <div class="method"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>مشروع حقيقي</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>70٪ تطبيق</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a6 6 0 0 0-4-5.6"/></svg>مجموعات صغيرة</span></div>
+    <h2 class="h2 rv">اختر دورتك.</h2>
     <div class="tabs" id="tabs" data-i="0" role="tablist">
       <span class="ind"></span>
       <button class="on" role="tab" data-i="0">مسوّق من أول يوم</button>
       <button role="tab" data-i="1">التسويق بالـAI</button>
     </div>
 
-    <!-- course 1 -->
     <div class="panel on" data-p="0">
       <div class="cols">
-        <div>
-          <div class="c-head">
-            <span class="en lat">Marketing Bootcamp</span>
-            <h3>مسوّق من أول يوم</h3>
-            <p class="promise">من صفر خبرة إلى <b>حملة Meta حقيقية</b> بنيتها بيدك، في 5 أيام.</p>
-            <div class="facts">
-              <div class="p"><small>السعر</small><strong>20 دينارًا</strong></div>
-              <div><small>الموعد</small><strong>3 – 7 يناير</strong></div>
-              <div><small>المدة</small><strong>5 أيام</strong></div>
-              <div><small>المكان</small><strong>الجامعة الهاشمية</strong></div>
-            </div>
-          </div>
-          <h4 class="sub-h">بعد الدورة ستستطيع أن</h4>
-          <div class="outs">
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>تبني حملة Meta كاملة بنفسك</div>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>تحسب ميزانية الإعلان من الهدف</div>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>تختار الجمهور الصحيح لأي مشروع</div>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>تعرض مشروعًا حقيقيًا في مقابلتك</div>
-          </div>
-          <h4 class="sub-h">الأيام الخمسة</h4>
-          <div class="tl"><span class="fill"></span>
-            <div class="day"><span class="dot">1</span><small>اليوم الأول</small><h4>فهم العميل والسوق</h4><p>تحلّل السوق وتقابل عملاء حقيقيين.</p><div class="chips"><span>SWOT</span><span>المنافسون</span><span>مقابلات عملاء</span></div></div>
-            <div class="day"><span class="dot">2</span><small>اليوم الثاني</small><h4>الجمهور والعرض</h4><p>تختار جمهورك وتكتب عرضًا يميّزك.</p><div class="chips"><span>بيرسونا</span><span>التموضع</span><span>وعد العلامة</span></div></div>
-            <div class="day"><span class="dot">3</span><small>اليوم الثالث</small><h4>الهدف والأرقام</h4><p>تحسب ما تحتاجه لتصل إلى هدف المبيعات.</p><div class="chips"><span>هدف SMART</span><span>قمع تسويقي</span><span>KPIs</span></div></div>
-            <div class="day"><span class="dot">4</span><small>اليوم الرابع</small><h4>يوم Meta الكامل</h4><p>تبني حملتك داخل Ads Manager خطوة بخطوة.</p><div class="chips"><span>حملة كاملة</span><span>3 إعلانات</span><span>قراءة النتائج</span></div></div>
-            <div class="day"><span class="dot">5</span><small>اليوم الخامس</small><h4>الولاء + يوم العرض</h4><p>تحافظ على العميل، ثم تعرض مشروعك أمام لجنة.</p><div class="chips"><span>برنامج ولاء</span><span>Demo Day</span></div></div>
-          </div>
-        </div>
-        <div class="side">
-          <h4 class="sub-h">تخرج ومعك</h4>
-          <div class="kit"><span>حملة Meta جاهزة</span><span>خطة تسويقية</span><span>قمع بالأرقام</span><span>مشروع لملف أعمالك</span></div>
-          <div class="info">
-            <div><b>لمن؟</b><span>طلاب التسويق من السنة الأولى إلى الثالثة. لا تحتاج خبرة.</span></div>
-            <div><b>الشهادة</b><span>إمكانية 3 شهادات: الجامعة الهاشمية، و<span class="lat">Oxford Training College</span> البريطانية، وفجوة.</span></div>
-            <div><b>تحضر معك</b><span>حاسوبًا محمولًا لكل فريق، وهاتفك، وحساب فيسبوك.</span></div>
-          </div>
-          <a href="#register" class="btn btn-blue" data-pick="mb">سجّل في هذه الدورة</a>
+        <aside class="ccard">
+          <div class="c-top"><span class="lat">Marketing Bootcamp</span><span class="c-price">20 دينارًا</span></div>
+          <h3>مسوّق من أول يوم</h3>
+          <p class="promise">من صفر خبرة إلى <b>حملة Meta حقيقية</b> بنيتها بيدك.</p>
+          <ul class="meta"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>3 – 7 يناير</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 أيام</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>الجامعة الهاشمية</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>بدون خبرة سابقة</li></ul>
+          <h4 class="o-h">تخرج من الدورة وأنت قادر أن:</h4>
+          <ul class="outs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تبني حملة Meta كاملة بنفسك</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تحسب ميزانية الإعلان من الهدف</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تختار الجمهور الصحيح لأي مشروع</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تعرض مشروعًا حقيقيًا في مقابلتك</span></li></ul>
+          <a href="#register" class="btn btn-blue cta-d" data-pick="mb">سجّل في هذه الدورة <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        </aside>
+        <div class="cdays">
+          <h4 class="o-h">الأيام الخمسة</h4>
+          <div class="tl"><span class="fill"></span><div class="day"><span class="dot">1</span><h4>فهم العميل والسوق</h4><p>تحلّل السوق وتقابل عملاء حقيقيين.</p></div><div class="day"><span class="dot">2</span><h4>الجمهور والعرض</h4><p>تختار جمهورك وتكتب عرضًا يميّزك.</p></div><div class="day"><span class="dot">3</span><h4>الهدف والأرقام</h4><p>تحسب ما تحتاجه لتصل إلى هدف المبيعات.</p></div><div class="day"><span class="dot">4</span><h4>يوم Meta الكامل</h4><p>تبني حملتك داخل Ads Manager خطوة بخطوة.</p></div><div class="day"><span class="dot">5</span><h4>يوم العرض</h4><p>تعرض مشروعك أمام لجنة، وتأخذ رأيًا حقيقيًا.</p></div></div>
+          
+          <a href="#register" class="btn btn-blue cta-m" data-pick="mb">سجّل في هذه الدورة <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+          <p class="bring"><b>تحضر معك:</b> حاسوبًا محمولًا لكل فريق، وحساب فيسبوك.</p>
         </div>
       </div>
     </div>
 
-    <!-- course 2 -->
     <div class="panel" data-p="1">
       <div class="cols">
-        <div>
-          <div class="c-head">
-            <span class="en lat">AI Marketing</span>
-            <h3>التسويق بالذكاء الاصطناعي</h3>
-            <p class="promise">لا نعلّمك أدوات فقط. نعلّمك <b>كيف تشغّلها كمسوّق</b> على مشروع حقيقي.</p>
-            <div class="facts">
-              <div class="p"><small>السعر</small><strong>20 دينارًا</strong></div>
-              <div><small>الموعد</small><strong>31 يناير – 4 فبراير</strong></div>
-              <div><small>المدة</small><strong>5 أيام · 20 ساعة</strong></div>
-              <div><small>المكان</small><strong>الجامعة الهاشمية</strong></div>
-            </div>
-          </div>
-          <h4 class="sub-h">بعد الدورة ستستطيع أن</h4>
-          <div class="outs">
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>تكتب أوامر AI بنتائج احترافية</div>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>تبني مساعدًا ذكيًا يعرف مشروعك</div>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>تصنع صورًا وكاروسيل وريلز</div>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>تطلق صفحة هبوط وأتمتة تعمل وحدها</div>
-          </div>
-          <h4 class="sub-h">الأيام الخمسة</h4>
-          <div class="tl"><span class="fill"></span>
-            <div class="day"><span class="dot">1</span><small>اليوم الأول</small><h4>أساسيات الذكاء الاصطناعي</h4><p>تكتب أوامر دقيقة وتكشف المعلومات الخاطئة.</p><div class="chips"><span>مكتبة 10 أوامر</span><span>قائمة فحص</span></div></div>
-            <div class="day"><span class="dot">2</span><small>اليوم الثاني</small><h4>المساعد الذكي</h4><p>مساعد يتحدث بصوت العلامة ويحلّل المنافسين.</p><div class="chips"><span>مساعد ذكي</span><span>بيرسونا</span><span>خطة 30 يومًا</span></div></div>
-            <div class="day"><span class="dot">3</span><small>اليوم الثالث</small><h4>صناعة المحتوى</h4><p>تحوّل صورة من الهاتف إلى إعلان جاهز.</p><div class="chips"><span>صور منتج</span><span>كاروسيل</span><span>ريل 15 ثانية</span></div></div>
-            <div class="day"><span class="dot">4</span><small>اليوم الرابع</small><h4>الأتمتة</h4><p>تجعل المهام المتكررة تعمل وحدها.</p><div class="chips"><span>أتمتة جاهزة</span><span>ساعات موفّرة</span></div></div>
-            <div class="day special"><span class="dot">5</span><small>اليوم الخامس</small><h4>صفحة الهبوط + زيارة ميدانية</h4><p>تطلق صفحة لمنتجك دون كود، تعرض عملك أمام لجنة، ثم تزور شركة في سوق العمل.</p><div class="chips"><span>صفحة هبوط</span><span>Demo Day</span><span>زيارة شركة</span></div></div>
-          </div>
-          <div class="visit rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg></span><div><small>ختام الدورة · بالتنسيق مع الجامعة الهاشمية</small><h4>زيارة ميدانية لشركة في سوق العمل</h4><p>ترى بعينك كيف يعمل فريق تسويق حقيقي، وتعرف بيئة العمل قبل أن تدخلها.</p></div></div>
-        </div>
-        <div class="side">
-          <h4 class="sub-h">تخرج ومعك 7 أدوات</h4>
-          <div class="kit"><span>مكتبة أوامر</span><span>مساعد ذكي</span><span>بحث الجمهور</span><span>خطة محتوى</span><span>محتوى جاهز</span><span>أتمتة</span><span>صفحة هبوط</span></div>
-          <div class="info">
-            <div><b>لمن؟</b><span>خرّيجو الدورة الأولى، وطلاب التسويق، وأصحاب المشاريع الصغيرة.</span></div>
-            <div><b>الشهادة</b><span>إمكانية 3 شهادات: الجامعة الهاشمية، و<span class="lat">Oxford Training College</span> البريطانية، وفجوة.</span></div>
-            <div><b>تحضر معك</b><span>حاسوبًا محمولًا وحساب Google. النسخ المجانية من الأدوات تكفي.</span></div>
-          </div>
-          <a href="#register" class="btn btn-blue" data-pick="ai">سجّل في هذه الدورة</a>
+        <aside class="ccard">
+          <div class="c-top"><span class="lat">AI Marketing</span><span class="c-price">20 دينارًا</span></div>
+          <h3>التسويق بالذكاء الاصطناعي</h3>
+          <p class="promise">لا نعلّمك أدوات فقط. نعلّمك <b>كيف تشغّلها كمسوّق</b> على مشروع حقيقي.</p>
+          <ul class="meta"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>31 يناير – 4 فبراير</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 أيام · 20 ساعة</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>الجامعة الهاشمية</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>لطلاب التسويق وأصحاب المشاريع</li></ul>
+          <h4 class="o-h">تخرج من الدورة وأنت قادر أن:</h4>
+          <ul class="outs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تطلع من الـAI نتائج أفضل من غيرك</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تبني مساعدًا ذكيًا يعرف مشروعك</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تصنع صورًا وكاروسيل وريلز</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تبني موقعًا إلكترونيًا كاملًا بدون كود</span></li></ul>
+          <a href="#register" class="btn btn-blue cta-d" data-pick="ai">سجّل في هذه الدورة <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        </aside>
+        <div class="cdays">
+          <h4 class="o-h">الأيام الخمسة</h4>
+          <div class="tl"><span class="fill"></span><div class="day"><span class="dot">1</span><h4>أساسيات الذكاء الاصطناعي</h4><p>تكتب أوامر دقيقة وتكشف الأخطاء.</p></div><div class="day"><span class="dot">2</span><h4>المساعد الذكي</h4><p>مساعد يتكلم بصوت علامتك ويحلّل المنافسين.</p></div><div class="day"><span class="dot">3</span><h4>صناعة المحتوى</h4><p>تحوّل صورة من الهاتف إلى إعلان جاهز.</p></div><div class="day"><span class="dot">4</span><h4>الأتمتة</h4><p>تجعل المهام المتكررة تعمل وحدها.</p></div><div class="day special"><span class="dot">5</span><h4>موقعك الإلكتروني + زيارة ميدانية</h4><p>تبني موقعًا كاملًا بدون كود، تعرضه أمام لجنة، ثم تزور شركة في السوق.</p></div></div>
+          <div class="visit rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg></span><div><small>ختام الدورة · بالتنسيق مع الجامعة الهاشمية</small><h4>زيارة ميدانية لشركة في سوق العمل</h4><p>ترى بعينك كيف يعمل فريق تسويق حقيقي.</p></div></div>
+          <a href="#register" class="btn btn-blue cta-m" data-pick="ai">سجّل في هذه الدورة <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+          <p class="bring"><b>تحضر معك:</b> حاسوبًا محمولًا وحساب Google.</p>
         </div>
       </div>
     </div>
@@ -577,8 +562,6 @@ footer img{height:28px;width:auto}
       <details open><summary>هل سأخرج بمشروع حقيقي فعلًا؟<i></i></summary><p class="a"><b>نعم.</b> تعمل طوال الدورة على نشاط تجاري موجود، وتخرج بعمل جاهز تعرضه في المقابلة.</p></details>
       <details><summary>أين تُعقد الدورة؟<i></i></summary><p class="a"><b>داخل الجامعة الهاشمية،</b> بالتعاون مع قسم التسويق. تتعلّم في مكان تعرفه، مع زملاء من تخصصك.</p></details>
       <details><summary>هل أحتاج خبرة سابقة؟<i></i></summary><p class="a"><b>لا.</b> الدورة الأولى تبدأ معك من الصفر، والمدرّب معك على الطاولة.</p></details>
-      <details><summary>هل سأرى بيئة عمل حقيقية؟<i></i></summary><p class="a"><b>نعم.</b> دورة الذكاء الاصطناعي تُختم بزيارة ميدانية لشركة في سوق العمل، بالتنسيق مع الجامعة الهاشمية.</p></details>
-      <details><summary>ما الشهادات التي سأحصل عليها؟<i></i></summary><p class="a">يمكنك الحصول على <b>3 شهادات</b>: من الجامعة الهاشمية، ومن <span class="lat">Oxford Training College</span> البريطانية، ومن فجوة.</p></details>
       <details><summary>هل أستطيع التسجيل في الدورتين؟<i></i></summary><p class="a"><b>نعم، وننصح بذلك.</b> تبدأ بالأساس، ثم تضيف قوة الذكاء الاصطناعي.</p></details>
       <details><summary>كيف أعرف أن مقعدي تأكّد؟<i></i></summary><p class="a">بعد التسجيل <b>يتواصل معك فريق فجوة على واتساب</b> لتأكيد المقعد وطريقة الدفع. ولأي سؤال: <a class="wa-inline" href="https://wa.me/962775205739?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%D9%81%D8%AC%D9%88%D8%A9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span class="lat">0775205739</span></a></p></details>
     </div>
