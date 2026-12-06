@@ -348,6 +348,129 @@ select.inp{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
 .policy b{color:var(--ink);font-weight:600}
 @media (min-width:860px){.two{grid-template-columns:1fr 1fr}}
 
+/* ================= MOTION LAYER ================= */
+/* scroll progress */
+.progress{position:fixed;top:0;inset-inline:0;height:3px;z-index:80;pointer-events:none}
+.progress i{display:block;height:100%;background:var(--blue);transform-origin:right center;transform:scaleX(0);will-change:transform}
+/* header drop-in */
+.hdr{animation:drop .7s var(--ease) both}
+@keyframes drop{from{transform:translateY(-100%)}to{transform:none}}
+
+/* hero decor (line-with-dot + rings), parallax */
+.hero{overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+.deco span{position:absolute;display:block;will-change:transform}
+.deco .d1{top:120px;inset-inline-end:-30px;width:140px;height:2px;background:var(--blue);opacity:.14;border-radius:2px;animation:sway 9s ease-in-out infinite alternate}
+.deco .d1::after{content:"";position:absolute;inset-inline-end:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.deco .d2{bottom:80px;inset-inline-start:-50px;width:180px;height:180px;border:2px solid var(--blue);border-radius:50%;opacity:.07;animation:breathe 7s ease-in-out infinite}
+.deco .d3{top:46%;inset-inline-end:8%;width:8px;height:8px;border-radius:50%;background:var(--blue);opacity:.35;animation:orbit 12s linear infinite}
+.deco .d4{top:70px;inset-inline-start:14%;width:54px;height:54px;border:2px dashed var(--blue);border-radius:50%;opacity:.12;animation:spin 26s linear infinite}
+@keyframes sway{from{transform:rotate(-8deg) translateX(0)}to{transform:rotate(6deg) translateX(-18px)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes orbit{from{transform:rotate(0) translateX(26px) rotate(0)}to{transform:rotate(360deg) translateX(26px) rotate(-360deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* hero cards: float + 3D tilt */
+.picks{perspective:900px}
+.pick{transform-style:preserve-3d;will-change:transform}
+.pick.in{animation:floaty 6s ease-in-out infinite alternate}
+.picks .pick:nth-child(2).in{animation-delay:-3s}
+@keyframes floaty{from{translate:0 0}to{translate:0 -8px}}
+.pick.tilting{animation-play-state:paused;transition:transform .15s linear,border-color .3s,box-shadow .3s}
+
+/* primary button: shine sweep + magnetic */
+.btn-blue{position:relative;overflow:hidden;isolation:isolate;transform:translate(var(--mx,0px),var(--my,0px))}
+.btn-blue:hover{transform:translate(var(--mx,0px),calc(var(--my,0px) - 2px))}
+.btn-blue::after{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;inset-inline-start:-60%;background:rgba(255,255,255,.22);transform:skewX(-20deg);z-index:-1;animation:shine 4.5s ease-in-out infinite}
+.btn-sm::after,.dock .btn::after{animation-delay:1.5s}
+@keyframes shine{0%,62%{inset-inline-start:-60%}100%{inset-inline-start:130%}}
+
+/* skills marquee */
+.marquee{border-block:1px solid var(--line);background:#fff;overflow:hidden;padding:14px 0;margin:0 0 8px}
+.marquee .track{display:flex;width:max-content;gap:0;animation:marq 32s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{display:inline-flex;align-items:center;gap:14px;padding-inline:14px;font-size:14.5px;font-weight:500;white-space:nowrap;color:var(--ink)}
+.marquee span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);opacity:.6}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* headings blur-in, eyebrow line grows */
+.h2.rv{filter:blur(8px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease)}
+.h2.rv.in{filter:none}
+.eyebrow{opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.eyebrow::before{transform:scaleX(0);transform-origin:right center;transition:transform .9s .15s var(--ease)}
+.eyebrow.in{opacity:1;transform:none}
+.eyebrow.in::before{transform:scaleX(1)}
+
+/* staggered children */
+.stg>*{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
+.stg.in>*{opacity:1;transform:none}
+
+/* quiz: answered row + burst */
+.qs li.ans{background:#fff}
+.qs li.ans span{transition:color .3s}
+.yn button{transform:scale(1)}
+.yn button.pop{animation:pop .35s var(--ease)}
+@keyframes pop{40%{transform:scale(1.15)}100%{transform:scale(1)}}
+.meter i{position:relative}
+.meter i::after{content:"";position:absolute;inset-inline-end:-1px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(0,7,141,.15);opacity:0;transition:opacity .3s}
+.meter.active i::after{opacity:1}
+.result{position:relative;overflow:visible}
+.burst{position:absolute;top:24px;left:50%;width:0;height:0;pointer-events:none}
+.burst i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--blue);animation:burst .9s var(--ease) forwards}
+.burst i:nth-child(3n){width:5px;height:5px;opacity:.6}
+.burst i:nth-child(4n){border-radius:2px;width:4px;height:12px}
+@keyframes burst{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.3);opacity:0}}
+.gap span{transition:transform .2s linear}
+
+/* course tabs: directional slide */
+.panel.on.from-r{animation:fromR .55s var(--ease)}
+.panel.on.from-l{animation:fromL .55s var(--ease)}
+@keyframes fromR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes fromL{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.day.lit .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--blue);animation:ring 1s var(--ease) forwards}
+@keyframes ring{from{transform:scale(.6);opacity:.8}to{transform:scale(1.5);opacity:0}}
+.visit .ic{animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* certificates: number pop + spin ring */
+.cert .num{position:relative;transition:transform .6s var(--ease)}
+.cert.rv .num{transform:scale(.4) rotate(-90deg)}
+.cert.rv.in .num{transform:none;transition-delay:.25s}
+.cert .num::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px dashed var(--blue-line);animation:spin 18s linear infinite}
+
+/* trainers: rotating dashed ring around photos */
+.ring{position:relative;display:block;width:112px;height:112px;margin:0 auto 12px}
+.ring .ph{margin:0!important}
+.ring::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px dashed var(--blue-line);animation:spin 24s linear infinite}
+.duo>div:nth-child(2) .ring::before{animation-direction:reverse}
+.ring .ph img{transition:transform .6s var(--ease)}
+.team:hover .ring .ph img{transform:scale(1.26)}
+
+/* proof numbers count-up underline */
+.proof b{position:relative}
+
+/* form: field focus lift + success ring */
+.inp{transition:border-color .25s,box-shadow .25s,transform .25s var(--ease)}
+.inp:focus{transform:translateY(-1px)}
+.opt,.chips-r button,.policy{transition:all .25s var(--ease)}
+.opt:active,.chips-r button:active{transform:scale(.98)}
+.done .ok{position:relative}
+.done .ok::before,.done .ok::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--blue);animation:ring 1.4s .3s var(--ease) infinite}
+.done .ok::after{animation-delay:1s}
+
+/* wa card icon pulse */
+.wa .i{position:relative}
+.wa .i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;animation:ring 2.4s var(--ease) infinite}
+
+@media (prefers-reduced-motion:reduce){
+  .h2.rv{filter:none}
+  .eyebrow,.stg>*{opacity:1;transform:none}
+  .eyebrow::before{transform:none}
+  .cert.rv .num{transform:none}
+  .marquee .track{animation:none}
+}
+
 footer{background:var(--blue);color:rgba(255,255,255,.7);font-size:13.5px;padding:0 0 110px}
 footer .wrap{border-top:1px solid rgba(255,255,255,.15);padding-top:26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 footer img{height:28px;width:auto}
@@ -396,6 +519,7 @@ footer img{height:28px;width:auto}
 </head>
 <body>
 
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a href="#top" aria-label="فجوة"><img src="assets/logo-blue.png" alt="فجوة" width="120" height="30"></a>
@@ -414,6 +538,7 @@ footer img{height:28px;width:auto}
 
 <!-- HERO -->
 <section class="hero">
+  <div class="deco" aria-hidden="true"><span class="d1"></span><span class="d2"></span><span class="d3"></span><span class="d4"></span></div>
   <div class="wrap grid">
     <div>
       <div class="partner"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span><span><small>بالتعاون مع</small><b>قسم التسويق · الجامعة الهاشمية</b></span></div>
@@ -444,6 +569,8 @@ footer img{height:28px;width:auto}
     </div>
   </div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div class="track"><span>حملات Meta</span><span>موقع إلكتروني بدون كود</span><span>أوامر AI احترافية</span><span>قمع تسويقي بالأرقام</span><span>ريلز وكاروسيل</span><span>بيرسونا العميل</span><span>أتمتة المهام</span><span>يوم العرض أمام لجنة</span><span>حملات Meta</span><span>موقع إلكتروني بدون كود</span><span>أوامر AI احترافية</span><span>قمع تسويقي بالأرقام</span><span>ريلز وكاروسيل</span><span>بيرسونا العميل</span><span>أتمتة المهام</span><span>يوم العرض أمام لجنة</span></div></div>
 
 <!-- QUIZ -->
 <section id="quiz" style="padding-top:8px">
@@ -805,6 +932,79 @@ form.addEventListener('submit',async e=>{
   form.style.display='none'; document.getElementById('done').classList.add('show');
   document.getElementById('done').scrollIntoView({behavior:'smooth',block:'center'});
 });
+
+// ================= MOTION LAYER =================
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const prog=document.getElementById('prog');
+const deco=document.querySelector('.deco');
+const gapEl=document.querySelector('.quiz .gap');
+let ticking=false;
+function motionFrame(){
+  ticking=false;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform='scaleX('+(max>0?scrollY/max:0)+')';
+  if(RM) return;
+  if(deco && scrollY<900) deco.style.transform='translateY('+(scrollY*.25)+'px)';
+  if(gapEl){const r=gapEl.getBoundingClientRect(); const t=(r.top-innerHeight/2)/innerHeight; gapEl.querySelectorAll('span').forEach((s,i)=>s.style.transform='skewX(-14deg) translateY('+(t*(i?-22:14))+'px)');}
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(motionFrame)}},{passive:true});
+motionFrame();
+
+// eyebrows + staggered groups
+document.querySelectorAll('.eyebrow').forEach(el=>io.observe(el));
+['.ccard .outs','.tl','.proof','.faq','.steps','.duo','.trust','#qs'].forEach(sel=>document.querySelectorAll(sel).forEach(g=>{
+  g.classList.add('stg');
+  [...g.children].filter(c=>!c.classList.contains('fill')).forEach((c,i)=>c.style.setProperty('--i',i));
+  io.observe(g);
+}));
+
+// trainers: wrap photos in a rotating ring
+document.querySelectorAll('.duo .ph').forEach(ph=>{const r=document.createElement('span');r.className='ring';ph.parentNode.insertBefore(r,ph);r.appendChild(ph);});
+
+// count-up numbers in proof list
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return; cio.unobserve(e.target);
+  const b=e.target, txt=b.textContent.trim(), m=txt.match(/(\d+)/); if(!m||RM) return;
+  const end=+m[1], pre=txt.slice(0,m.index), post=txt.slice(m.index+m[1].length), t0=performance.now(), dur=1400;
+  (function step(t){const k=Math.min(1,(t-t0)/dur), v=Math.round(end*(1-Math.pow(1-k,3))); b.textContent=pre+v+post; if(k<1) requestAnimationFrame(step);})(t0);
+}),{threshold:.6});
+document.querySelectorAll('.proof b').forEach(b=>cio.observe(b));
+
+// hero cards: 3D tilt toward pointer (desktop)
+if(FINE && !RM) document.querySelectorAll('.pick').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add('tilting');c.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)';});
+  c.addEventListener('pointerleave',()=>{c.classList.remove('tilting');c.style.transform='';});
+});
+
+// magnetic primary buttons (desktop)
+if(FINE && !RM) document.querySelectorAll('.btn-blue').forEach(b=>{
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*10+'px');b.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*8+'px');});
+  b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','0px');b.style.setProperty('--my','0px');});
+});
+
+// quiz micro-interactions + burst on result
+qs.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  b.closest('li').classList.add('ans');
+  document.querySelector('.meter').classList.add('active');
+  if(qs.querySelectorAll('li.ans').length===5 && !RM) setTimeout(()=>{
+    const bu=document.createElement('div'); bu.className='burst';
+    for(let i=0;i<18;i++){const d=document.createElement('i'),a=Math.random()*Math.PI*2,r=60+Math.random()*90;d.style.setProperty('--x',Math.cos(a)*r+'px');d.style.setProperty('--y',Math.sin(a)*r+'px');d.style.setProperty('--r',(Math.random()*360)+'deg');bu.appendChild(d);}
+    result.appendChild(bu); setTimeout(()=>bu.remove(),1200);
+  },60);
+});
+
+// course tabs: slide in from the direction of the tab
+let curTab=0;
+const _setTab=setTab;
+setTab=function(i){
+  i=+i; const dir=i>curTab?'from-l':'from-r'; curTab=i;
+  _setTab(i);
+  const p=document.querySelector('.panel.on'); if(!p) return;
+  p.classList.remove('from-l','from-r'); void p.offsetWidth; p.classList.add(dir);
+};
 onScroll();
 </script>
 </body>
