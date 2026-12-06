@@ -710,6 +710,26 @@ qs.addEventListener('click',e=>{
   }
 });
 
+
+// Send to Google Forms with a real (hidden) form post: works in every browser, no CORS/blocking issues.
+function sendToGoogle(courses,name,phone,email,uni){
+  return new Promise(res=>{
+    let ifr=document.getElementById('gf-sink');
+    if(!ifr){ifr=document.createElement('iframe');ifr.name='gf-sink';ifr.id='gf-sink';ifr.title='gf';ifr.style.cssText='position:absolute;width:0;height:0;border:0;visibility:hidden';document.body.appendChild(ifr);}
+    const f=document.createElement('form');
+    f.method='POST'; f.action=FORM_POST; f.target='gf-sink'; f.acceptCharset='UTF-8'; f.style.display='none';
+    const add=(k,v)=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)};
+    courses.forEach(c=>add(F.course,OPT[c]));
+    add(F.name,name); add(F.phone,phone);
+    if(email) add(F.email,email);
+    if(uni) add(F.uni,uni);
+    add('fvv','1'); add('pageHistory','0');
+    document.body.appendChild(f);
+    let done=false; const fin=()=>{ if(done) return; done=true; setTimeout(()=>f.remove(),500); res(); };
+    ifr.onload=fin; setTimeout(fin,3000);
+    f.submit();
+  });
+}
 // form
 const form=document.getElementById('f');
 const opts=[...form.querySelectorAll('.opt')];
@@ -725,18 +745,15 @@ form.addEventListener('submit',async e=>{
   e.preventDefault();
   const $=id=>document.getElementById(id);
   const courses=opts.filter(o=>o.querySelector('input').checked).map(o=>o.dataset.k);
-  const name=$('fn').value.trim(), phone=$('fp').value.replace(/\s/g,'');
+  const name=$('fn').value.trim(), phone=$('fp').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s\-()]/g,'');
   let ok=true;
   $('e-c').classList.toggle('show',!courses.length); if(!courses.length) ok=false;
   const nb=name.length<3; $('e-n').classList.toggle('show',nb); $('fn').classList.toggle('bad',nb); if(nb) ok=false;
   const pb=!/^\+?\d{9,14}$/.test(phone); $('e-p').classList.toggle('show',pb); $('fp').classList.toggle('bad',pb); if(pb) ok=false;
   if(!ok) return;
   if(SEND){
-    const d=new FormData();
-    courses.forEach(c=>d.append(F.course,OPT[c]));
-    d.append(F.name,name); d.append(F.phone,phone);
-    d.append(F.email,$('fe').value.trim()); d.append(F.uni,$('fu').value.trim());
-    try{await fetch(FORM_POST,{method:'POST',mode:'no-cors',body:d})}catch(_){}
+    const btn=form.querySelector('button[type=submit]'); btn.disabled=true; btn.style.opacity=.7;
+    await sendToGoogle(courses,name,phone,$('fe').value.trim(),$('fu').value.trim());
   }
   form.style.display='none'; document.getElementById('done').classList.add('show');
 });
