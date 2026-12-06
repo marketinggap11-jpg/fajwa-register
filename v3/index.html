@@ -58,11 +58,11 @@ section{padding:72px 0}
 .pill i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--blue);opacity:.4;animation:ping 2s infinite}
 @keyframes ping{0%{transform:scale(.6);opacity:.5}100%{transform:scale(1.6);opacity:0}}
 .hero h1{font-size:clamp(34px,9.6vw,62px);line-height:1.28;font-weight:700;margin:20px 0 16px;letter-spacing:0}
-.hero h1 .w{display:inline-block;opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .hero h1.go .w{opacity:1;transform:none}
 .hero h1 .mark{color:var(--blue);position:relative;white-space:nowrap}
 .hero h1 .mark svg{position:absolute;inset-inline:0;bottom:-.18em;width:100%;height:.3em;overflow:visible}
-.hero h1 .mark path{stroke:var(--blue);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.1s .9s var(--ease)}
+.hero h1 .mark path{stroke:var(--blue);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset .9s .5s var(--ease)}
 .hero h1.go .mark path{stroke-dashoffset:0}
 .hero .sub{color:var(--text);font-size:17px;max-width:520px}
 .hero .sub b{color:var(--ink);font-weight:600}
@@ -70,9 +70,9 @@ section{padding:72px 0}
 .note{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13.5px;margin-top:16px}
 .note svg{width:16px;height:16px;flex:none}
 
-/* gap mark — used once */
-.gap{position:absolute;top:30px;inset-inline-end:22px;display:flex;gap:7px;opacity:.9}
-.gap span{width:12px;height:44px;background:var(--blue);border-radius:3px;transform:skewX(-14deg)}
+/* gap mark — used once (quiz) */
+.gap{position:absolute;top:26px;inset-inline-end:20px;display:flex;gap:6px}
+.gap span{width:10px;height:36px;background:var(--blue);border-radius:3px;transform:skewX(-14deg)}
 .gap span:last-child{opacity:.35}
 
 /* course pickers in hero */
@@ -90,7 +90,7 @@ section{padding:72px 0}
 .pick:hover .go svg{transform:translateX(-4px)}
 
 /* ===== quiz ===== */
-.quiz{background:var(--card);border-radius:32px;padding:28px 16px 22px}
+.quiz{position:relative;background:var(--card);border-radius:32px;padding:28px 16px 22px}
 .q-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .meter{margin-top:22px;height:8px;background:rgba(0,0,0,.08);border-radius:99px;overflow:hidden}
 .meter i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .7s var(--ease)}
@@ -227,6 +227,56 @@ section{padding:72px 0}
 .done h3{font-size:21px}
 .done p{color:var(--text);font-size:15px;margin-top:6px}
 
+
+/* trust line in hero */
+.trust{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:18px;font-size:13.5px;color:var(--text)}
+.trust .seal{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 10px;font-weight:500;color:var(--ink)}
+.trust .seal svg{width:15px;height:15px;color:var(--blue)}
+.trust small{flex-basis:100%;color:var(--mute);font-size:12.5px}
+
+/* method pills under courses title */
+.method{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.method span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.method svg{width:15px;height:15px;color:var(--blue)}
+
+/* field visit highlight */
+.visit{margin-top:24px;display:flex;gap:14px;align-items:flex-start;background:#fff;border:2px solid var(--blue);border-radius:var(--r);padding:18px}
+.visit .ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.visit .ic svg{width:22px;height:22px}
+.visit small{color:var(--blue);font-weight:600;font-size:12.5px}
+.visit h4{font-size:16.5px;font-weight:600;line-height:1.5}
+.visit p{color:var(--text);font-size:14.5px}
+.day.special .dot{border-color:var(--blue);color:var(--blue)}
+
+/* certificates */
+.certs{display:grid;gap:12px;margin-top:28px}
+.cert{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 20px 18px;display:flex;gap:16px;align-items:center;overflow:hidden;transition:transform .3s var(--ease),border-color .3s}
+.cert:hover{transform:translateY(-3px);border-color:var(--blue-line)}
+.cert .num{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:18px}
+.cert small{display:block;color:var(--mute);font-size:12.5px}
+.cert h3{font-size:17px;font-weight:600;line-height:1.5}
+.cert::after{content:"";position:absolute;inset-block:14px;inset-inline-start:0;width:3px;border-radius:3px;background:var(--blue);transform:scaleY(0);transition:transform .5s var(--ease)}
+.cert.in::after{transform:scaleY(1)}
+.certs-note{font-size:13px;color:var(--mute);margin-top:14px}
+
+/* team (one block) */
+.team{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:32px;padding:28px 20px 22px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center}
+.duo .ph{width:112px;height:112px;margin:0 auto 12px}
+.duo h3{font-size:16.5px;font-weight:600;line-height:1.4}
+.duo span{font-size:12.5px;color:var(--mute)}
+.team .bio{margin:22px 0 6px;font-size:16px;color:var(--text);text-align:center;max-width:560px;margin-inline:auto}
+.team .bio b{color:var(--ink);font-weight:600}
+.proof{list-style:none;margin-top:18px;border-top:1px solid var(--line)}
+.proof li{display:flex;gap:14px;align-items:baseline;padding:14px 2px;border-bottom:1px solid var(--line);font-size:15px;color:var(--text)}
+.proof li:last-child{border-bottom:0}
+.proof b{flex:none;min-width:64px;color:var(--blue);font-weight:700;font-size:17px}
+
+/* form total */
+.total{display:none;justify-content:space-between;align-items:center;background:var(--blue-soft);border-radius:14px;padding:10px 14px;font-size:14px;margin-top:4px}
+.total.show{display:flex;animation:up .4s var(--ease)}
+.total b{color:var(--blue);font-size:16px}
+
 footer{background:var(--blue);color:rgba(255,255,255,.7);font-size:13.5px;padding:0 0 110px}
 footer .wrap{border-top:1px solid rgba(255,255,255,.15);padding-top:26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 footer img{height:28px;width:auto}
@@ -246,7 +296,7 @@ footer img{height:28px;width:auto}
   .hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
   .picks{margin-top:0}
   .ctas{flex-direction:row}
-  .gap{top:56px}
+  .gap{top:40px;inset-inline-end:40px}
   .quiz{padding:44px 44px 38px}
   .qs{grid-template-columns:1fr 1fr}
   .why{grid-template-columns:1fr 1fr;column-gap:40px}
@@ -254,8 +304,12 @@ footer img{height:28px;width:auto}
   .panel .cols{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
   .panel .side{position:sticky;top:90px}
   .outs{grid-template-columns:1fr 1fr}
-  .trs{grid-template-columns:1fr 1fr}
-  .tr{flex-direction:row;align-items:center}
+  .certs{grid-template-columns:repeat(3,1fr)}
+  .cert{flex-direction:column;align-items:flex-start}
+  .team{padding:40px 44px 30px}
+  .team-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+  .team .bio{text-align:start;margin-inline:0}
+  .proof{margin-top:0;border-top:0}
   .reg .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
   .form{padding:34px 32px}
   .dock{display:none}
@@ -277,6 +331,7 @@ footer img{height:28px;width:auto}
     <nav>
       <a href="#quiz">اختبر فجوتك</a>
       <a href="#courses">الدورات</a>
+      <a href="#certs">الشهادات</a>
       <a href="#trainers">المدرّبون</a>
       <a href="#faq">أسئلة</a>
     </nav>
@@ -288,7 +343,6 @@ footer img{height:28px;width:auto}
 
 <!-- HERO -->
 <section class="hero">
-  <div class="gap" aria-hidden="true"><span></span><span></span></div>
   <div class="wrap grid">
     <div>
       <span class="pill"><i></i>التسجيل مفتوح · دورات يناير 2027</span>
@@ -299,7 +353,8 @@ footer img{height:28px;width:auto}
           <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
         <a href="#quiz" class="btn btn-line">اختبر فجوتك في 30 ثانية</a>
       </div>
-      <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20 دينارًا للدورة · مقاعد محدودة لكل فوج</p>
+      <div class="trust"><span>إمكانية 3 شهادات:</span><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>الجامعة الهاشمية</span><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg><span class="lat">Oxford</span></span><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>فجوة</span>
+        <small>20 دينارًا للدورة · مقاعد محدودة لكل فوج</small></div>
     </div>
 
     <div class="picks">
@@ -323,6 +378,7 @@ footer img{height:28px;width:auto}
 <section id="quiz" style="padding-top:8px">
   <div class="wrap">
     <div class="quiz rv">
+      <div class="gap" aria-hidden="true"><span></span><span></span></div>
       <div class="q-head">
         <div>
           <span class="eyebrow">اختبر نفسك</span>
@@ -344,25 +400,12 @@ footer img{height:28px;width:auto}
   </div>
 </section>
 
-<!-- WHY -->
-<section style="padding-top:24px">
-  <div class="wrap">
-    <span class="eyebrow">لماذا فجوة</span>
-    <h2 class="h2 rv">هنا تتعلّم بالعمل، <span class="blue">لا بالحفظ.</span></h2>
-    <div class="why">
-      <div class="rv"><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span><div style="border:0;padding:0;display:block"><h3>مشروع حقيقي</h3><p>تعمل على نشاط تجاري موجود فعلًا، من أول ساعة.</p></div></div>
-      <div class="rv"><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><div style="border:0;padding:0;display:block"><h3>70٪ تطبيق</h3><p>كل فكرة تطبّقها في الجلسة نفسها.</p></div></div>
-      <div class="rv"><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a6 6 0 0 0-4-5.6"/></svg></span><div style="border:0;padding:0;display:block"><h3>مدرّبون من السوق</h3><p>يديرون حملات حقيقية اليوم، لا يشرحون من كتاب.</p></div></div>
-      <div class="rv"><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg></span><div style="border:0;padding:0;display:block"><h3>20 دينارًا فقط</h3><p>سعر يناسب الطالب، ودورة كاملة بلا اختصار.</p></div></div>
-    </div>
-  </div>
-</section>
-
 <!-- COURSES -->
 <section id="courses" style="padding-top:24px">
   <div class="wrap">
     <span class="eyebrow">الدورات</span>
     <h2 class="h2 rv">اختر دورتك، وشاهد ما ستتقنه.</h2>
+    <div class="method"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>مشروع حقيقي</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>70٪ تطبيق</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a6 6 0 0 0-4-5.6"/></svg>مجموعات صغيرة</span></div>
     <div class="tabs" id="tabs" data-i="0" role="tablist">
       <span class="ind"></span>
       <button class="on" role="tab" data-i="0">مسوّق من أول يوم</button>
@@ -405,7 +448,7 @@ footer img{height:28px;width:auto}
           <div class="kit"><span>حملة Meta جاهزة</span><span>خطة تسويقية</span><span>قمع بالأرقام</span><span>مشروع لملف أعمالك</span></div>
           <div class="info">
             <div><b>لمن؟</b><span>طلاب التسويق من السنة الأولى إلى الثالثة. لا تحتاج خبرة.</span></div>
-            <div><b>الشهادة</b><span>شهادة إتمام من فجوة، مع إمكانية شهادة من <span class="lat">Oxford Training College</span>.</span></div>
+            <div><b>الشهادة</b><span>إمكانية 3 شهادات: الجامعة الهاشمية، و<span class="lat">Oxford Training College</span> البريطانية، وفجوة.</span></div>
             <div><b>تحضر معك</b><span>حاسوبًا محمولًا لكل فريق، وهاتفك، وحساب فيسبوك.</span></div>
           </div>
           <a href="#register" class="btn btn-blue" data-pick="mb">سجّل في هذه الدورة</a>
@@ -441,17 +484,17 @@ footer img{height:28px;width:auto}
             <div class="day"><span class="dot">2</span><small>اليوم الثاني</small><h4>المساعد الذكي</h4><p>مساعد يتحدث بصوت العلامة ويحلّل المنافسين.</p><div class="chips"><span>مساعد ذكي</span><span>بيرسونا</span><span>خطة 30 يومًا</span></div></div>
             <div class="day"><span class="dot">3</span><small>اليوم الثالث</small><h4>صناعة المحتوى</h4><p>تحوّل صورة من الهاتف إلى إعلان جاهز.</p><div class="chips"><span>صور منتج</span><span>كاروسيل</span><span>ريل 15 ثانية</span></div></div>
             <div class="day"><span class="dot">4</span><small>اليوم الرابع</small><h4>الأتمتة</h4><p>تجعل المهام المتكررة تعمل وحدها.</p><div class="chips"><span>أتمتة جاهزة</span><span>ساعات موفّرة</span></div></div>
-            <div class="day"><span class="dot">5</span><small>اليوم الخامس</small><h4>صفحة الهبوط + يوم العرض</h4><p>تطلق صفحة لمنتجك دون كود، ثم تعرض عملك أمام لجنة.</p><div class="chips"><span>صفحة هبوط</span><span>Demo Day</span></div></div>
+            <div class="day special"><span class="dot">5</span><small>اليوم الخامس</small><h4>صفحة الهبوط + زيارة ميدانية</h4><p>تطلق صفحة لمنتجك دون كود، تعرض عملك أمام لجنة، ثم تزور شركة في سوق العمل.</p><div class="chips"><span>صفحة هبوط</span><span>Demo Day</span><span>زيارة شركة</span></div></div>
           </div>
+          <div class="visit rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg></span><div><small>ختام الدورة · بالتنسيق مع الجامعة الهاشمية</small><h4>زيارة ميدانية لشركة في سوق العمل</h4><p>ترى بعينك كيف يعمل فريق تسويق حقيقي، وتعرف بيئة العمل قبل أن تدخلها.</p></div></div>
         </div>
         <div class="side">
           <h4 class="sub-h">تخرج ومعك 7 أدوات</h4>
           <div class="kit"><span>مكتبة أوامر</span><span>مساعد ذكي</span><span>بحث الجمهور</span><span>خطة محتوى</span><span>محتوى جاهز</span><span>أتمتة</span><span>صفحة هبوط</span></div>
           <div class="info">
             <div><b>لمن؟</b><span>خرّيجو الدورة الأولى، وطلاب التسويق، وأصحاب المشاريع الصغيرة.</span></div>
-            <div><b>الشهادة</b><span>شهادة إتمام من فجوة، مع إمكانية شهادة من <span class="lat">Oxford Training College</span>.</span></div>
+            <div><b>الشهادة</b><span>إمكانية 3 شهادات: الجامعة الهاشمية، و<span class="lat">Oxford Training College</span> البريطانية، وفجوة.</span></div>
             <div><b>تحضر معك</b><span>حاسوبًا محمولًا وحساب Google. النسخ المجانية من الأدوات تكفي.</span></div>
-            <div><b>هدية</b><span>زيارة ميدانية لشركة تعمل بالذكاء الاصطناعي.</span></div>
           </div>
           <a href="#register" class="btn btn-blue" data-pick="ai">سجّل في هذه الدورة</a>
         </div>
@@ -460,21 +503,42 @@ footer img{height:28px;width:auto}
   </div>
 </section>
 
+<!-- CERTIFICATES -->
+<section id="certs" style="padding-top:24px">
+  <div class="wrap">
+    <span class="eyebrow">الشهادات</span>
+    <h2 class="h2 rv">دورة واحدة، و<span class="blue">3 شهادات</span> يمكنك الحصول عليها.</h2>
+    <p class="lead rv">شهادات تضيفها إلى سيرتك الذاتية وملفك على LinkedIn.</p>
+    <div class="certs">
+      <div class="cert rv"><span class="num">1</span><div><small>شهادة جامعية</small><h3>الجامعة الهاشمية</h3></div></div>
+      <div class="cert rv" style="transition-delay:.08s"><span class="num">2</span><div><small>شهادة دولية من بريطانيا</small><h3><span class="lat">Oxford Training College</span></h3></div></div>
+      <div class="cert rv" style="transition-delay:.16s"><span class="num">3</span><div><small>شهادة إتمام الدورة</small><h3>فجوة · <span class="lat">Marketing Gap</span></h3></div></div>
+    </div>
+    <p class="certs-note">تُمنح كل شهادة وفق متطلبات الجهة المانحة.</p>
+  </div>
+</section>
+
 <!-- TRAINERS -->
 <section id="trainers" style="padding-top:24px">
   <div class="wrap">
     <span class="eyebrow">المدرّبون</span>
-    <h2 class="h2 rv">تتعلّم ممن يعمل في السوق اليوم.</h2>
-    <div class="trs">
-      <div class="tr rv">
-        <div class="ph"><img src="assets/khaled.jpg" alt="خالد الخزاعلة" width="96" height="96" loading="lazy"></div>
-        <div><h3>خالد الخزاعلة</h3><div class="role">شريك مؤسس · مدرّب رئيسي</div>
-          <ul><li>مدرّب مرخّص من <span class="lat">Oxford Training College</span></li><li>صمّم وقدّم 5 برامج تسويقية</li><li>درّب أكثر من 500 متدرب</li></ul></div>
-      </div>
-      <div class="tr rv">
-        <div class="ph"><img src="assets/kamal.jpg" alt="كمال البنّا" width="96" height="96" loading="lazy"></div>
-        <div><h3>كمال البنّا</h3><div class="role">شريك مؤسس · مدرّب</div>
-          <ul><li>مدير التسويق لعلامة <span class="lat">WASL</span> في فلسطين</li><li>مدرّب مرخّص من <span class="lat">Oxford Training College</span></li><li>يدير حملات حقيقية اليوم</li></ul></div>
+    <h2 class="h2 rv">تتعلّم ممن يصنع النتائج <span class="blue">اليوم.</span></h2>
+    <div class="team rv">
+      <div class="team-grid">
+        <div>
+          <div class="duo">
+            <div><div class="ph"><img src="assets/khaled.jpg" alt="خالد الخزاعلة" width="112" height="112" loading="lazy"></div><h3>خالد الخزاعلة</h3><span>شريك مؤسس · مدرّب رئيسي</span></div>
+            <div><div class="ph"><img src="assets/kamal.jpg" alt="كمال البنّا" width="112" height="112" loading="lazy"></div><h3>كمال البنّا</h3><span>شريك مؤسس · مدرّب</span></div>
+          </div>
+          <p class="bio">مؤسسا فجوة، و<b>مدرّبان مرخّصان من <span class="lat">Oxford Training College</span> البريطانية</b>. يديران حملات حقيقية اليوم، ويعلّمانك ما جرّباه بأيديهما، لا ما قرآه في كتاب.</p>
+        </div>
+        <ul class="proof">
+          <li><b>+500</b><span>طالب ومشارك درّباهم في 5 دورات وأكثر من 5 ورش عمل.</span></li>
+          <li><b>800</b><span>عميل محتمل في 7 أيام فقط عند إطلاق علامة <span class="lat">WASL</span> في فلسطين.</span></li>
+          <li><b>2×</b><span>عائد إعلاني: كل دولار صُرف على الإعلان عاد بدولارين.</span></li>
+          <li><b>2×</b><span>تسجيلات: حملة تسويقية ضاعفت عدد المسجّلين في دورة.</span></li>
+          <li><b><span class="lat">AI</span></b><span>أسّسا منصة <span class="lat">ProSim</span> للمحاكاة الوظيفية بالذكاء الاصطناعي، بتمويل من الجامعة الهاشمية، وبنيا مواقع وأنظمة أتمتة كاملة.</span></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -488,8 +552,8 @@ footer img{height:28px;width:auto}
     <div class="faq">
       <details open><summary>هل سأخرج بمشروع حقيقي فعلًا؟<i></i></summary><p class="a"><b>نعم.</b> تعمل طوال الدورة على نشاط تجاري موجود، وتخرج بعمل جاهز تعرضه في المقابلة.</p></details>
       <details><summary>هل أحتاج خبرة سابقة؟<i></i></summary><p class="a"><b>لا.</b> الدورة الأولى تبدأ معك من الصفر، والمدرّب معك على الطاولة.</p></details>
-      <details><summary>هل التدريب عملي أم محاضرات؟<i></i></summary><p class="a"><b>عملي.</b> 70٪ من الوقت تطبيق على مشروعك.</p></details>
-      <details><summary>ما الشهادة التي سأحصل عليها؟<i></i></summary><p class="a">شهادة إتمام من فجوة، مع <b>إمكانية شهادة من <span class="lat">Oxford Training College</span></b>.</p></details>
+      <details><summary>هل سأرى بيئة عمل حقيقية؟<i></i></summary><p class="a"><b>نعم.</b> دورة الذكاء الاصطناعي تُختم بزيارة ميدانية لشركة في سوق العمل، بالتنسيق مع الجامعة الهاشمية.</p></details>
+      <details><summary>ما الشهادات التي سأحصل عليها؟<i></i></summary><p class="a">يمكنك الحصول على <b>3 شهادات</b>: من الجامعة الهاشمية، ومن <span class="lat">Oxford Training College</span> البريطانية، ومن فجوة.</p></details>
       <details><summary>هل أستطيع التسجيل في الدورتين؟<i></i></summary><p class="a"><b>نعم، وننصح بذلك.</b> تبدأ بالأساس، ثم تضيف قوة الذكاء الاصطناعي.</p></details>
       <details><summary>كيف أعرف أن مقعدي تأكّد؟<i></i></summary><p class="a">بعد التسجيل <b>يتواصل معك فريق فجوة على واتساب</b> لتأكيد المقعد وطريقة الدفع.</p></details>
     </div>
@@ -512,6 +576,7 @@ footer img{height:28px;width:auto}
         <span class="lbl">الدورة <small>(يمكنك اختيار الاثنتين)</small></span>
         <label class="opt" data-k="mb"><input type="checkbox" value="mb"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t">مسوّق من أول يوم<small>3 – 7 يناير</small></span><span class="pr">20 د.أ</span></label>
         <label class="opt" data-k="ai"><input type="checkbox" value="ai"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t">التسويق بالذكاء الاصطناعي<small>31 يناير – 4 فبراير</small></span><span class="pr">20 د.أ</span></label>
+        <div class="total" id="total"><span>المجموع</span><b id="totalv">20 دينارًا</b></div>
         <p class="err" id="e-c">اختر دورة واحدة على الأقل.</p>
         <label class="lbl" for="fn">الاسم الكامل</label>
         <input class="inp" id="fn" autocomplete="name">
@@ -582,7 +647,7 @@ const h1=document.getElementById('h1');
     } else if(n.classList && n.classList.contains('mark')){ n.classList.add('w'); }
   });
 })(h1);
-h1.querySelectorAll('.w').forEach((w,i)=>w.style.transitionDelay=(i*70)+'ms');
+h1.querySelectorAll('.w').forEach((w,i)=>w.style.transitionDelay=(i*45)+'ms');
 requestAnimationFrame(()=>requestAnimationFrame(()=>h1.classList.add('go')));
 
 // reveal on scroll
@@ -598,7 +663,7 @@ function setTab(i){
   fillTimelines();
 }
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.i)});
-document.querySelectorAll('.pick').forEach(p=>p.addEventListener('click',()=>setTab(p.dataset.tab)));
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t&&!t.closest('#tabs'))setTab(t.dataset.tab)});
 
 // timeline fill
 function fillTimelines(){
@@ -628,7 +693,8 @@ qs.addEventListener('click',e=>{
     else if(mb&&ai){txt='عندك <b>'+gaps.length+' فجوات</b>. الدورتان معًا تسدّانها: ابدأ بالأساس، ثم أضف الذكاء الاصطناعي.';pick='both';}
     else if(mb){txt='عندك <b>'+gaps.length+(gaps.length>2?' فجوات':' فجوة')+'</b>. دورة <b>مسوّق من أول يوم</b> صُمّمت لتسدّها.';pick='mb';}
     else {txt='عندك <b>'+gaps.length+(gaps.length>2?' فجوات':' فجوة')+'</b>. دورة <b>التسويق بالذكاء الاصطناعي</b> تسدّها في 5 أيام.';pick='ai';}
-    result.innerHTML='<p>'+txt+'</p><a href="#register" class="btn btn-blue" data-pick="'+pick+'">سدّ فجوتك الآن</a>';
+    const tab=pick==='ai'?1:0;
+    result.innerHTML='<p>'+txt+'</p><a href="#courses" class="btn btn-blue" data-tab="'+tab+'" data-pick="'+pick+'">شاهد كيف تسدّها</a>';
     result.classList.add('show');
   }
 });
@@ -636,8 +702,9 @@ qs.addEventListener('click',e=>{
 // form
 const form=document.getElementById('f');
 const opts=[...form.querySelectorAll('.opt')];
-function choose(k,on){opts.forEach(o=>{if(o.dataset.k===k){o.querySelector('input').checked=on;o.classList.toggle('on',on)}})}
-opts.forEach(o=>o.querySelector('input').addEventListener('change',e=>o.classList.toggle('on',e.target.checked)));
+function updTotal(){const n=opts.filter(o=>o.querySelector('input').checked).length;const t=document.getElementById('total');t.classList.toggle('show',n>0);document.getElementById('totalv').textContent=(n*20)+' دينارًا'+(n===2?' للدورتين':'');if(n)document.getElementById('e-c').classList.remove('show')}
+function choose(k,on){opts.forEach(o=>{if(o.dataset.k===k){o.querySelector('input').checked=on;o.classList.toggle('on',on)}});updTotal()}
+opts.forEach(o=>o.querySelector('input').addEventListener('change',e=>{o.classList.toggle('on',e.target.checked);updTotal()}));
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-pick]');if(!a)return;
   const p=a.dataset.pick;
