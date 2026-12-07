@@ -471,6 +471,10 @@ select.inp{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   .marquee .track{animation:none}
 }
 
+.batch{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;margin-inline-start:6px;font-size:12px;font-weight:600;line-height:1;color:#fff;background:var(--blue);border-radius:999px;padding:6px 10px 6px 11px;white-space:nowrap;position:relative;top:-2px}
+h3 .batch{display:flex;width:max-content;margin:8px 0 2px;top:0;margin-inline-start:0}
+.batch::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.6s infinite}
+
 footer{background:var(--blue);color:rgba(255,255,255,.7);font-size:13.5px;padding:0 0 110px}
 footer .wrap{border-top:1px solid rgba(255,255,255,.15);padding-top:26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 footer img{height:28px;width:auto}
@@ -556,7 +560,7 @@ footer img{height:28px;width:auto}
     <div class="picks">
       <a href="#courses" class="pick rv" data-tab="0">
         <div class="top"><span class="tag">الدورة الأولى</span><span>3 – 7 يناير</span></div>
-        <h3>مسوّق من أول يوم</h3>
+        <h3>دورة التسويق المتكاملة <span class="batch">الدفعة الخامسة</span></h3>
         <p>من الصفر إلى حملة Meta حقيقية تبنيها بيدك.</p>
         <div class="bot"><span class="price">20 دينارًا</span><span class="go">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
       </a>
@@ -605,15 +609,15 @@ footer img{height:28px;width:auto}
     <h2 class="h2 rv">اختر دورتك.</h2>
     <div class="tabs" id="tabs" data-i="0" role="tablist">
       <span class="ind"></span>
-      <button class="on" role="tab" data-i="0">مسوّق من أول يوم</button>
+      <button class="on" role="tab" data-i="0">التسويق المتكاملة</button>
       <button role="tab" data-i="1">التسويق بالـAI</button>
     </div>
 
     <div class="panel on" data-p="0">
       <div class="cols">
         <aside class="ccard">
-          <div class="c-top"><span class="lat">Marketing Bootcamp</span><span class="c-price">20 دينارًا</span></div>
-          <h3>مسوّق من أول يوم</h3>
+          <div class="c-top"><span class="lat">Integrated Marketing</span><span class="c-price">20 دينارًا</span></div>
+          <h3>دورة التسويق المتكاملة <span class="batch">الدفعة الخامسة</span></h3>
           <p class="promise">من صفر خبرة إلى <b>حملة Meta حقيقية</b> بنيتها بيدك.</p>
           <ul class="meta"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>3 – 7 يناير</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 أيام · 20 ساعة</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>الجامعة الهاشمية</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>بدون خبرة سابقة</li></ul>
           <h4 class="o-h">تخرج من الدورة وأنت قادر أن:</h4>
@@ -724,7 +728,7 @@ footer img{height:28px;width:auto}
         <h3>نموذج التسجيل</h3>
         <p class="req">كل الحقول مطلوبة إلا ما كُتب بجانبه «اختياري».</p>
         <span class="lbl">الدورة <small>(يمكنك اختيار الاثنتين)</small></span>
-        <label class="opt" data-k="mb"><input type="checkbox" value="mb"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t">مسوّق من أول يوم<small>3 – 7 يناير</small></span><span class="pr">20 د.أ</span></label>
+        <label class="opt" data-k="mb"><input type="checkbox" value="mb"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t">دورة التسويق المتكاملة<small>الدفعة الخامسة · 3 – 7 يناير</small></span><span class="pr">20 د.أ</span></label>
         <label class="opt" data-k="ai"><input type="checkbox" value="ai"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t">التسويق بالذكاء الاصطناعي<small>31 يناير – 4 فبراير</small></span><span class="pr">20 د.أ</span></label>
         <div class="total" id="total"><span>المجموع</span><b id="totalv">20 دينارًا</b></div>
         <p class="err" id="e-c">اختر دورة واحدة على الأقل.</p>
@@ -858,7 +862,7 @@ qs.addEventListener('click',e=>{
     let txt,pick;
     if(!gaps.length){txt='<b>ممتاز!</b> أنت جاهز. دورة <b>التسويق بالذكاء الاصطناعي</b> تضيف لك سرعة لا يملكها غيرك.';pick='ai';}
     else if(mb&&ai){txt='عندك <b>'+gaps.length+' فجوات</b>. الدورتان معًا تسدّانها: ابدأ بالأساس، ثم أضف الذكاء الاصطناعي.';pick='both';}
-    else if(mb){txt='عندك <b>'+gaps.length+(gaps.length>2?' فجوات':' فجوة')+'</b>. دورة <b>مسوّق من أول يوم</b> صُمّمت لتسدّها.';pick='mb';}
+    else if(mb){txt='عندك <b>'+gaps.length+(gaps.length>2?' فجوات':' فجوة')+'</b>. <b>دورة التسويق المتكاملة</b> صُمّمت لتسدّها.';pick='mb';}
     else {txt='عندك <b>'+gaps.length+(gaps.length>2?' فجوات':' فجوة')+'</b>. دورة <b>التسويق بالذكاء الاصطناعي</b> تسدّها في 5 أيام.';pick='ai';}
     const tab=pick==='ai'?1:0;
     result.innerHTML='<p>'+txt+'</p><a href="#courses" class="btn btn-blue" data-tab="'+tab+'" data-pick="'+pick+'">شاهد كيف تسدّها</a>';
