@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action https://docs.google.com; frame-src https://docs.google.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
 <title>فجوة · سجّل في دورات يناير</title>
 <meta name="theme-color" content="#F9F8F5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -733,10 +736,10 @@ footer img{height:28px;width:auto}
         <div class="total" id="total"><span>المجموع</span><b id="totalv">20 دينارًا</b></div>
         <p class="err" id="e-c">اختر دورة واحدة على الأقل.</p>
         <label class="lbl" for="fn">الاسم الكامل</label>
-        <input class="inp" id="fn" autocomplete="name">
+        <input class="inp" id="fn" autocomplete="name" maxlength="80">
         <p class="err" id="e-n">اكتب اسمك الكامل.</p>
         <label class="lbl" for="fp">رقم واتساب</label>
-        <input class="inp" id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX" dir="ltr" style="text-align:right">
+        <input class="inp" id="fp" maxlength="20" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX" dir="ltr" style="text-align:right">
         <p class="err" id="e-p">اكتب رقمًا صحيحًا.</p>
         <span class="lbl">وضعك الحالي</span>
         <div class="chips-r" id="fs" role="radiogroup">
@@ -744,18 +747,19 @@ footer img{height:28px;width:auto}
         </div>
         <p class="err" id="e-s">اختر وضعك الحالي.</p>
         <label class="lbl" for="fm">تخصصك أو مجال عملك</label>
-        <input class="inp" id="fm" placeholder="مثال: تسويق رقمي">
+        <input class="inp" id="fm" maxlength="80" placeholder="مثال: تسويق رقمي">
         <p class="err" id="e-m">اكتب تخصصك أو مجال عملك.</p>
         <label class="lbl" for="fw">أين تدرس أو تعمل؟ <small>(اختياري)</small></label>
-        <input class="inp" id="fw" placeholder="مثال: الجامعة الهاشمية">
+        <input class="inp" id="fw" maxlength="100" placeholder="مثال: الجامعة الهاشمية">
         <label class="lbl" for="fh">كيف سمعت عن فجوة؟</label>
         <select class="inp" id="fh"><option value="">اختر…</option><option>إنستغرام</option><option>فيسبوك</option><option>إعلان</option><option>صديق أو زميل</option><option>الجامعة</option><option>بوث التسويق</option><option value="__other__">غير ذلك</option></select>
         <p class="err" id="e-h">اختر من القائمة.</p>
         <label class="lbl" for="fe">البريد الإلكتروني <small>(اختياري)</small></label>
-        <input class="inp" id="fe" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right">
+        <input class="inp" id="fe" maxlength="120" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right">
         <p class="err" id="e-e">اكتب بريدًا صحيحًا، أو اتركه فارغًا.</p>
         <label class="policy" id="fpl"><input type="checkbox" id="fpc"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>أوافق على <b>سياسة الحضور</b>: الغياب أكثر من يوم في الدورة يُسقط أهلية شهادتها، ويمكنك إكمال الدورة.</span></label>
         <p class="err" id="e-pl">الموافقة على سياسة الحضور مطلوبة.</p>
+        <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label>اترك هذا الحقل فارغًا<input type="text" id="fx" name="website" tabindex="-1" autocomplete="off"></label></div>
         <button class="btn btn-blue" type="submit">ثبّت مقعدي
           <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <p class="fine">بياناتك تصل إلى فريق فجوة فقط، ونستخدمها لتأكيد مقعدك.</p>
@@ -871,6 +875,7 @@ qs.addEventListener('click',e=>{
 });
 
 
+if(window.top!==window.self){ try{ window.top.location=window.location.href; }catch(_){ document.documentElement.style.display='none'; } }
 // Send to Google Forms with a real (hidden) form post: works in every browser, no CORS/blocking issues.
 function sendToGoogle(v){
   return new Promise(res=>{
@@ -907,14 +912,18 @@ let status='';
 document.getElementById('fs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;status=b.dataset.v;document.querySelectorAll('#fs button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('e-s').classList.remove('show')});
 document.getElementById('fpc').addEventListener('change',e=>{document.getElementById('fpl').classList.toggle('on',e.target.checked);if(e.target.checked)document.getElementById('e-pl').classList.remove('show')});
 
+const T0=Date.now(); let busy=false;
+// strip characters that a spreadsheet could read as a formula
+const clean=t=>t.replace(/[\u0000-\u001F\u007F<>]/g,'').replace(/^[=+\-@\s]+/,'').slice(0,120);
 form.addEventListener('submit',async e=>{
   e.preventDefault();
+  if(busy) return;
   const $=id=>document.getElementById(id);
   const v={
     courses:opts.filter(o=>o.querySelector('input').checked).map(o=>o.dataset.k),
-    name:$('fn').value.trim(),
+    name:clean($('fn').value.trim()),
     phone:$('fp').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s\-()]/g,''),
-    email:$('fe').value.trim(), status, major:$('fm').value.trim(), where:$('fw').value.trim(), heard:$('fh').value
+    email:$('fe').value.trim(), status, major:clean($('fm').value.trim()), where:clean($('fw').value.trim()), heard:$('fh').value
   };
   const checks=[
     ['e-c',null,!v.courses.length],
@@ -929,7 +938,10 @@ form.addEventListener('submit',async e=>{
   let first=null;
   checks.forEach(([er,inp,bad])=>{$(er).classList.toggle('show',bad); if(inp) $(inp).classList.toggle('bad',bad); if(bad&&!first) first=$(er);});
   if(first){ first.scrollIntoView({behavior:'smooth',block:'center'}); return; }
-  if(SEND){
+  // bots: filled the hidden field or submitted faster than a human can -> show success, send nothing
+  const bot = $('fx').value!=='' || (Date.now()-T0)<4000;
+  if(SEND && !bot){
+    busy=true;
     const btn=form.querySelector('button[type=submit]'); btn.disabled=true; btn.style.opacity=.7;
     await sendToGoogle(v);
   }
