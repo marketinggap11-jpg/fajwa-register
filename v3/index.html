@@ -8,9 +8,13 @@
 <meta name="format-detection" content="telephone=no">
 <title>فجوة · سجّل في دورات يناير</title>
 <meta name="theme-color" content="#F9F8F5">
+<script>(function(d){var h=d.documentElement;h.className+=' js';if(!('IntersectionObserver' in window)){h.className+=' reveal-all';}window.addEventListener('error',function(){h.className+=' reveal-all';});setTimeout(function(){if(!window.__fjOK){h.className+=' reveal-all';}},2500);})(document);</script>
+<style>html:not(.js) .rv,html:not(.js) .eyebrow,html:not(.js) .stg>*,html:not(.js) .hero h1 .w,html.reveal-all .rv,html.reveal-all .eyebrow,html.reveal-all .stg>*,html.reveal-all .hero h1 .w{opacity:1!important;transform:none!important;filter:none!important}html:not(.js) .eyebrow::before,html.reveal-all .eyebrow::before{transform:none!important}</style>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap"></noscript>
 <style>
 :root{
   --bg:#F9F8F5; --blue:#00078D; --ink:#000; --card:#E6E2DC;
@@ -789,6 +793,7 @@ footer img{height:28px;width:auto}
 </div>
 
 <script>
+var IO=window.IntersectionObserver||function(cb){this.observe=function(el){cb([{isIntersecting:true,target:el}])};this.unobserve=function(){}};
 const SEND = true;
 const FORM_POST = "https://docs.google.com/forms/d/e/1FAIpQLSdwI71CHrNtZaGncxmqaftXt12ANkFbVVwbsJaV0YmL9J2zYQ/formResponse";
 const F = { name:"entry.516413201", phone:"entry.1966517598", email:"entry.1105297525", status:"entry.1153574877", major:"entry.655588863", where:"entry.1351761100", heard:"entry.1153114748", policy:"entry.45462845", course:"entry.1714458673" };
@@ -826,7 +831,7 @@ h1.querySelectorAll('.w').forEach((w,i)=>w.style.transitionDelay=(i*45)+'ms');
 requestAnimationFrame(()=>requestAnimationFrame(()=>h1.classList.add('go')));
 
 // reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+const io=new IO(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 // tabs
@@ -875,7 +880,7 @@ qs.addEventListener('click',e=>{
 });
 
 
-if(window.top!==window.self){ try{ window.top.location=window.location.href; }catch(_){ document.documentElement.style.display='none'; } }
+if(window.top!==window.self){ try{ window.top.location=window.location.href; }catch(_){} }
 // Send to Google Forms with a real (hidden) form post: works in every browser, no CORS/blocking issues.
 function sendToGoogle(v){
   return new Promise(res=>{
@@ -979,7 +984,7 @@ document.querySelectorAll('.eyebrow').forEach(el=>io.observe(el));
 document.querySelectorAll('.duo .ph').forEach(ph=>{const r=document.createElement('span');r.className='ring';ph.parentNode.insertBefore(r,ph);r.appendChild(ph);});
 
 // count-up numbers in proof list
-const cio=new IntersectionObserver(es=>es.forEach(e=>{
+const cio=new IO(es=>es.forEach(e=>{
   if(!e.isIntersecting) return; cio.unobserve(e.target);
   const b=e.target, txt=b.textContent.trim(), m=txt.match(/(\d+)/); if(!m||RM) return;
   const end=+m[1], pre=txt.slice(0,m.index), post=txt.slice(m.index+m[1].length), t0=performance.now(), dur=1400;
@@ -1022,6 +1027,7 @@ setTab=function(i){
   p.classList.remove('from-l','from-r'); void p.offsetWidth; p.classList.add(dir);
 };
 onScroll();
+window.__fjOK=true;
 </script>
 </body>
 </html>
